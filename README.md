@@ -43,7 +43,8 @@ Persönliche Developer-Portfolio-Website: React-SPA mit handgeschriebenem CSS, r
 
 | Bereich | Verwendet |
 |---|---|
-| UI | **React 19** (kein TypeScript, reines JSX) |
+| Sprache | **JavaScript (ES2022+)**, JSX — bewusst kein TypeScript |
+| UI | **React 19** (Komponenten als Funktionskomponenten mit Hooks) |
 | Build | **Vite 8** (Rolldown) + `@vitejs/plugin-react` 6 |
 | Routing | **React Router 7** (`BrowserRouter`, `Routes`, `Route`) |
 | Scroll | **Lenis** 1.3 |
