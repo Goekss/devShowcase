@@ -2,7 +2,7 @@
 
 Persönliche Developer-Portfolio-Website: React-SPA mit handgeschriebenem CSS, ruhigen Scroll- und Hover-Animationen, Dark-/Light-Mode und einer DSGVO-konformen Cookie-Einwilligung (Google Analytics 4 nur nach Opt-in).
 
-> **Live:** _noch nicht veröffentlicht_ · geplant über GitHub Pages
+> **Live:** [www.onurgokhanbicer.de](https://www.onurgokhanbicer.de)
 
 <table align="center">
   <tr>
@@ -140,7 +140,11 @@ Das Projekt ist eine **SPA** mit `BrowserRouter`. Beim Hosten sind zwei Dinge n�
 1. **SPA-Fallback**: unbekannte Pfade müssen `index.html` liefern, sonst geben direkte Aufrufe wie `/portfolio/photo-blog` einen 404.
 2. **`base` / `basename`**: Bei GitHub Pages unter `https://<user>.github.io/<repo>/` muss `vite.config.js` (`base: '/<repo>/'`) und der Router (`basename`) angepasst werden.
 
-> ⚠️ Für GitHub Pages ist das **noch nicht konfiguriert** — aktuell ist `base: './'` gesetzt (funktioniert für Root-Domains und lokale Builds).
+**Aktuelles Setup (Produktion):**
+
+- Gehostet auf **GitHub Pages** mit eigener Domain **`www.onurgokhanbicer.de`** (Domain liegt auf Root-Ebene → `base: './'` genügt, kein `basename` nötig).
+- Deployment läuft über `.github/workflows/deploy.yml` (Build + Tests bei jedem Push auf `main`).
+- `public/CNAME` enthält die Domain, `public/404.html` + Restore-Skript in `index.html` fangen Deep-Links ab.
 
 ---
 
