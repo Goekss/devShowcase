@@ -4,11 +4,15 @@ Persönliche Developer-Portfolio-Website: React-SPA mit handgeschriebenem CSS, r
 
 > **Live:** _noch nicht veröffentlicht_ · geplant über GitHub Pages
 
-![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
-![React Router](https://img.shields.io/badge/React_Router-7-ca4245?logo=reactrouter&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-5-6da13e?logo=vitest&logoColor=white)
+<p align="center">
+  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/javascript/default.svg" alt="JavaScript" />&nbsp;<strong>JavaScript</strong>&nbsp;&nbsp;&nbsp;
+  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react/default.svg" alt="React" />&nbsp;<strong>React 19</strong>&nbsp;&nbsp;&nbsp;
+  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitejs/default.svg" alt="Vite" />&nbsp;<strong>Vite 8</strong>&nbsp;&nbsp;&nbsp;
+  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react-router/default.svg" alt="React Router" />&nbsp;<strong>React Router 7</strong>&nbsp;&nbsp;&nbsp;
+  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tailwind-css/default.svg" alt="Tailwind CSS" />&nbsp;<strong>Tailwind CSS 4</strong>&nbsp;&nbsp;&nbsp;
+  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitest/default.svg" alt="Vitest" />&nbsp;<strong>Vitest 5</strong>&nbsp;&nbsp;&nbsp;
+  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/css3/default.svg" alt="CSS3" />&nbsp;<strong>CSS3</strong>
+</p>
 
 ---
 
