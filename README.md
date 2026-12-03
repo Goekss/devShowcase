@@ -1,4 +1,4 @@
-# devShowcase — Portfolio von Onur Gökhan Bicer
+# devShowcase — V3 Portfolio
 
 Persönliche Developer-Portfolio-Website: React-SPA mit handgeschriebenem CSS, ruhigen Scroll- und Hover-Animationen, Dark-/Light-Mode und einer DSGVO-konformen Cookie-Einwilligung (Google Analytics 4 nur nach Opt-in).
 

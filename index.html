@@ -6,6 +6,16 @@
     <title>Onur Gökhan Bicer</title>
     <link rel="icon" href="/images/favicon3.ico" />
     <script>
+      // Stellt den Pfad wieder her, den 404.html (GitHub Pages) zwischengespeichert hat.
+      try {
+        var redirect = sessionStorage.getItem('spa:redirect');
+        if (redirect) {
+          sessionStorage.removeItem('spa:redirect');
+          history.replaceState(null, '', redirect);
+        }
+      } catch (e) {}
+    </script>
+    <script>
       try {
         document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
         document.documentElement.dataset.localStorage=localStorage.getItem('City');

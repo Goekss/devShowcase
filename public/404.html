@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Onur Gökhan Bicer</title>
+    <script>
+      // GitHub Pages liefert bei direkten Deep-Links diese 404-Seite aus.
+      // Pfad merken, auf die Startseite umleiten – index.html stellt ihn wieder her.
+      (function () {
+        try {
+          sessionStorage.setItem('spa:redirect', location.pathname + location.search + location.hash)
+          location.replace('/')
+        } catch (e) {
+          location.replace('/')
+        }
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>
