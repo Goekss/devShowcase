@@ -40,6 +40,7 @@
   --bg: #000000;
   --text: #ffffff;
   --card: rgba(255, 255, 255, 0.08);
+  --card-edge: rgba(255, 255, 255, 0.14);
   --card-inset: inset 0 1px 0 1px rgba(255, 255, 255, 0.06);
   --chip: rgba(255, 255, 255, 0.06);
   --muted: rgba(255, 255, 255, 0.6);
@@ -57,6 +58,7 @@
   --bg: #f4f3ef;
   --text: #111111;
   --card: rgba(0, 0, 0, 0.05);
+  --card-edge: rgba(0, 0, 0, 0.08);
   --card-inset: inset 0 1px 0 1px rgba(0, 0, 0, 0.06);
   --chip: rgba(0, 0, 0, 0.05);
   --muted: rgba(0, 0, 0, 0.55);
@@ -778,8 +780,8 @@ background: rgb(148, 0, 231);
   position: relative;
   border-radius: var(--radius);
   box-shadow: var(--card-inset);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -850,6 +852,7 @@ background: rgb(148, 0, 231);
   position: absolute;
   inset: 0;
   background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--card-edge);
   border-radius: inherit;
   transition: opacity 0.3s ease;
 }
@@ -860,12 +863,25 @@ background: rgb(148, 0, 231);
 @media (min-width: 700px) {
   .card-avatar img { object-position: 50% calc(15% + 2px); }
 }
-.card-stack { flex: 1; justify-content: center; }
+.card-stack { flex: 1; justify-content: flex-end; }
+.card-stack .ticker {
+  position: absolute;
+  top: 0;
+  bottom: 56px;
+  left: -5%;
+  width: 110%;
+  height: auto;
+  min-height: 0;
+}
 .card-stack .card-title {
   position: relative;
   z-index: 2;
-  margin-top: 14px;
-  transform: translateY(-28px);
+  margin-top: 0;
+  transform: none;
+}
+/* Flache Fenster: nur eine Logo-Reihe, damit die Karte nicht überlaeuft. */
+@media (max-height: 860px) {
+  .card-stack .ticker-track.reverse { display: none; }
 }
 .card-resume { flex: 1; }
 
@@ -2184,7 +2200,9 @@ html.image-view-transition::view-transition-new(root) {
   align-items: flex-end;
   justify-content: center;
   padding: 24px;
-  pointer-events: none;
+  /* Blockiert Klicks und Hover auf der Seite dahinter, bis eine Auswahl getroffen wurde. */
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.28);
 }
 
 .consent-card {
@@ -2207,6 +2225,22 @@ html.image-view-transition::view-transition-new(root) {
 }
 :root[data-theme='light'] .consent-card {
   background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), var(--card);
+}
+
+:root[data-theme='light'] .consent-overlay {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* Karte faehrt beim Erscheinen von unten herein. */
+@keyframes consent-slide-up {
+  from { transform: translateY(36px); }
+  to { transform: translateY(0); }
+}
+.consent-card {
+  animation: consent-slide-up 0.95s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .consent-card { animation: none; }
 }
 
 .consent-text {

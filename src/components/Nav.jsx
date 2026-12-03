@@ -3,11 +3,13 @@ import { Link, useLocation } from 'react-router-dom'
 import { SITE } from '../data.js'
 import { getConsent } from '../consent.js'
 
+const CITY_CACHE_KEY = 'city'
+
 
 
 export default function Nav() {
   const [time, setTime] = useState('')
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark')
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light')
   const { pathname } = useLocation()
   const isHome = pathname === '/'
   // Fällt auf die Stadt des Betreibers zurück, solange keine Einwilligung vorliegt.
@@ -43,14 +45,24 @@ export default function Nav() {
     const resolveCity = () => {
       const consent = getConsent()
       if (!consent || !consent.analytics) {
+        sessionStorage.removeItem(CITY_CACHE_KEY)
         setCity(SITE.city)
+        return
+      }
+
+      // Pro Tab nur eine Anfrage (Free-Tier-Rate-Limit von ipapi.co).
+      const cached = sessionStorage.getItem(CITY_CACHE_KEY)
+      if (cached) {
+        setCity(cached)
         return
       }
 
       fetch('https://ipapi.co/json/')
         .then((res) => res.json())
         .then((data) => {
-          if (!cancelled && data.city) setCity(data.city)
+          if (cancelled || !data.city) return
+          setCity(data.city)
+          sessionStorage.setItem(CITY_CACHE_KEY, data.city)
         })
         .catch(() => {})
     }

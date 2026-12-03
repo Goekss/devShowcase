@@ -23,6 +23,17 @@ export default function CookieBanner({ onOpenSettings, onOpenPrivacy }) {
     return () => window.removeEventListener('consent-resolved', hide);
   }, []);
 
+  // Solange keine Auswahl getroffen wurde, ist die Seite dahinter tabu
+  // (kein Klick, kein Hover, keine Tab-Fokus-Falle).
+  useEffect(() => {
+    if (!isVisible) return undefined;
+    const targets = Array.from(
+      document.querySelectorAll('#root > .app, #root > .nav, #root > .top-blur'),
+    );
+    targets.forEach((el) => el.setAttribute('inert', ''));
+    return () => targets.forEach((el) => el.removeAttribute('inert'));
+  }, [isVisible]);
+
   const acceptAll = () => {
     saveConsent(true);
     loadGoogleAnalytics();
