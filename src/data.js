@@ -1,7 +1,7 @@
 ﻿export const SITE = {
   name: 'Onur Gökhan Bicer',
   role: 'Full-Stack Softwareentwickler',
-  city: 'Unbekannt',
+  city: 'Stuttgart',
   title: 'Onur Gökhan Bicer',
 }
 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { SITE } from '../data.js'
+import { getConsent } from '../consent.js'
 
 
 
@@ -9,9 +10,8 @@ export default function Nav() {
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark')
   const { pathname } = useLocation()
   const isHome = pathname === '/'
-  const [city, setCity] = useState(
-  () => localStorage.getItem('City') || SITE.city
-);
+  // Fällt auf die Stadt des Betreibers zurück, solange keine Einwilligung vorliegt.
+  const [city, setCity] = useState(SITE.city)
 
   // Tema değişimi: renkler anında değişir, eski arka plan rengiyle kaplanan
   // bir katman yalnızca opacity ile sönerek yumuşak bir cross-fade verir
@@ -36,19 +36,32 @@ export default function Nav() {
 
 
 
-useEffect(() => {
-  if (localStorage.getItem('City')) return
+  // Stadt nur mit Einwilligung per IP ermitteln (sonst keine IP-Weitergabe).
+  useEffect(() => {
+    let cancelled = false
 
-  fetch('https://ipapi.co/json/')
-    .then(res => res.json())
-    .then(data => {
-      if (data.city) {
-        setCity(data.city)
-        localStorage.setItem('City', data.city)
+    const resolveCity = () => {
+      const consent = getConsent()
+      if (!consent || !consent.analytics) {
+        setCity(SITE.city)
+        return
       }
-    })
-    .catch(() => {})
-}, [])
+
+      fetch('https://ipapi.co/json/')
+        .then((res) => res.json())
+        .then((data) => {
+          if (!cancelled && data.city) setCity(data.city)
+        })
+        .catch(() => {})
+    }
+
+    resolveCity()
+    window.addEventListener('consent-resolved', resolveCity)
+    return () => {
+      cancelled = true
+      window.removeEventListener('consent-resolved', resolveCity)
+    }
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
