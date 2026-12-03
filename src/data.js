@@ -282,7 +282,7 @@ export const LOESUNGEN = [
     subtitle: "Pure CSS · Mobile-First · Grid & Flexbox",
     images: [
       { src: "projekte/perpage1.png", alt: "Photo Blog – Startseite mit Bildergalerie" },
-      { src: "perpage2.png", alt: "Photo Blog – Responsive Mobilansicht" }
+      { src: "projekte/perpage2.png", alt: "Photo Blog – Responsive Mobilansicht" }
     ],
     lead: "Responsives Fotoblog-Interface mit Fokus auf purem CSS-Layout-Handwerk &ndash; vollständig ohne Frameworks oder JavaScript-Abhängigkeiten realisiert.",
     problem: "Viele moderne Frontends greifen selbst für elementare Layouts reflexartig zu schwergewichtigen UI-Frameworks. Ziel war es, ein pixelgenaues, visuell ansprechendes Galerie-Layout ausschließlich mit nativen CSS-Mechanismen zu konstruieren.",

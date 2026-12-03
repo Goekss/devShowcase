@@ -1,7 +1,12 @@
 {
-  "name": "websitegokhan",
+  "name": "devshowcase",
   "private": true,
   "version": "1.0.0",
+  "description": "Persönliches Developer-Portfolio (React + Vite) von Onur Gökhan Bicer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Goekss/devShowcase.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
