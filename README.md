@@ -4,29 +4,17 @@ Persönliche Developer-Portfolio-Website: React-SPA mit handgeschriebenem CSS, r
 
 > **Live:** _noch nicht veröffentlicht_ · geplant über GitHub Pages
 
-<p align="center">
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">
-    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/javascript/default.svg" alt="JavaScript" />
-  </a>&nbsp;
-  <a href="https://react.dev" target="_blank" rel="noopener">
-    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react/default.svg" alt="React 19" />
-  </a>&nbsp;
-  <a href="https://vitejs.dev" target="_blank" rel="noopener">
-    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitejs/default.svg" alt="Vite 8" />
-  </a>&nbsp;
-  <a href="https://reactrouter.com" target="_blank" rel="noopener">
-    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react-router/default.svg" alt="React Router 7" />
-  </a>&nbsp;
-  <a href="https://tailwindcss.com" target="_blank" rel="noopener">
-    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tailwind-css/default.svg" alt="Tailwind CSS 4" />
-  </a>&nbsp;
-  <a href="https://vitest.dev" target="_blank" rel="noopener">
-    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitest/default.svg" alt="Vitest 5" />
-  </a>&nbsp;
-  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">
-    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/css3/default.svg" alt="CSS3" />
-  </a>
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="88"><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript"><img height="20" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/javascript/default.svg" alt="JavaScript" /></a><br /><sub><b>JavaScript</b></sub></td>
+    <td align="center" width="88"><a href="https://react.dev" title="React 19"><img height="20" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react/default.svg" alt="React" /></a><br /><sub><b>React 19</b></sub></td>
+    <td align="center" width="88"><a href="https://vitejs.dev" title="Vite 8"><img height="20" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitejs/default.svg" alt="Vite" /></a><br /><sub><b>Vite 8</b></sub></td>
+    <td align="center" width="88"><a href="https://reactrouter.com" title="React Router 7"><img height="20" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react-router/default.svg" alt="React Router" /></a><br /><sub><b>Router 7</b></sub></td>
+    <td align="center" width="88"><a href="https://tailwindcss.com" title="Tailwind CSS 4"><img height="20" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tailwind-css/default.svg" alt="Tailwind CSS" /></a><br /><sub><b>Tailwind 4</b></sub></td>
+    <td align="center" width="88"><a href="https://vitest.dev" title="Vitest 5"><img height="20" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitest/default.svg" alt="Vitest" /></a><br /><sub><b>Vitest 5</b></sub></td>
+    <td align="center" width="88"><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3"><img height="20" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/css3/default.svg" alt="CSS3" /></a><br /><sub><b>CSS3</b></sub></td>
+  </tr>
+</table>
 
 ---
 
