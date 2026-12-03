@@ -5,13 +5,27 @@ Persönliche Developer-Portfolio-Website: React-SPA mit handgeschriebenem CSS, r
 > **Live:** _noch nicht veröffentlicht_ · geplant über GitHub Pages
 
 <p align="center">
-  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/javascript/default.svg" alt="JavaScript" />&nbsp;<strong>JavaScript</strong>&nbsp;&nbsp;&nbsp;
-  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react/default.svg" alt="React" />&nbsp;<strong>React 19</strong>&nbsp;&nbsp;&nbsp;
-  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitejs/default.svg" alt="Vite" />&nbsp;<strong>Vite 8</strong>&nbsp;&nbsp;&nbsp;
-  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react-router/default.svg" alt="React Router" />&nbsp;<strong>React Router 7</strong>&nbsp;&nbsp;&nbsp;
-  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tailwind-css/default.svg" alt="Tailwind CSS" />&nbsp;<strong>Tailwind CSS 4</strong>&nbsp;&nbsp;&nbsp;
-  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitest/default.svg" alt="Vitest" />&nbsp;<strong>Vitest 5</strong>&nbsp;&nbsp;&nbsp;
-  <img height="24" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/css3/default.svg" alt="CSS3" />&nbsp;<strong>CSS3</strong>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">
+    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/javascript/default.svg" alt="JavaScript" />
+  </a>&nbsp;
+  <a href="https://react.dev" target="_blank" rel="noopener">
+    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react/default.svg" alt="React 19" />
+  </a>&nbsp;
+  <a href="https://vitejs.dev" target="_blank" rel="noopener">
+    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitejs/default.svg" alt="Vite 8" />
+  </a>&nbsp;
+  <a href="https://reactrouter.com" target="_blank" rel="noopener">
+    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react-router/default.svg" alt="React Router 7" />
+  </a>&nbsp;
+  <a href="https://tailwindcss.com" target="_blank" rel="noopener">
+    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tailwind-css/default.svg" alt="Tailwind CSS 4" />
+  </a>&nbsp;
+  <a href="https://vitest.dev" target="_blank" rel="noopener">
+    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vitest/default.svg" alt="Vitest 5" />
+  </a>&nbsp;
+  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">
+    <img height="28" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/css3/default.svg" alt="CSS3" />
+  </a>
 </p>
 
 ---
