@@ -59,11 +59,10 @@ useEffect(() => {
   useEffect(() => {
     const update = () => {
       try {
+        // Besucherzeit: keine feste Zeitzone -> Ortszeit des Geräts.
         const t = new Date().toLocaleTimeString('de-DE', {
           hour: 'numeric',
           minute: '2-digit',
-          timeZone: 'Europe/Berlin',
-          
         })
         setTime(t)
       } catch {
