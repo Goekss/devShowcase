@@ -780,8 +780,11 @@ background: rgb(148, 0, 231);
   position: relative;
   border-radius: var(--radius);
   box-shadow: var(--card-inset);
+  /* BLUR (ana kartlar): nur die unpräfixierte Deklaration schreiben.
+     Lightning CSS (Build) ergänzt `-webkit-` selbst; eine manuell gesetzte
+     `-webkit-backdrop-filter`-Zeile führt dazu, dass der Optimierer die
+     Standard-Deklaration entfernt und Desktop-Chrome den Blur verliert. */
   backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -1213,7 +1216,6 @@ background: rgb(148, 0, 231);
   border-radius: 24px;
   box-shadow: var(--card-inset);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   padding: 24px 24px 24px;
   display: flex;
   flex-direction: column;
@@ -1518,7 +1520,6 @@ background: rgb(148, 0, 231);
   background: var(--card);
   box-shadow: var(--card-inset);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   padding: 32px;
 }
 @media (max-width: 699px) { .form-box { padding: 16px; border-radius: 24px; } }
@@ -1638,7 +1639,6 @@ background: rgb(148, 0, 231);
   background: var(--card);
   box-shadow: var(--card-inset);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
 }
 /* Kart boyutu sabit: iki g�rsel de ayni alanda, kirpilmadan g�sterilir */
@@ -1873,7 +1873,6 @@ background: rgb(148, 0, 231);
   background: var(--card);
   box-shadow: var(--card-inset);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
 }
 .detail-nav-empty { flex: 1; }
@@ -2219,7 +2218,6 @@ html.image-view-transition::view-transition-new(root) {
   box-shadow: var(--card-inset);
   border: 1px solid var(--border);
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   color: var(--text);
   pointer-events: auto;
 }
@@ -2309,7 +2307,6 @@ html.image-view-transition::view-transition-new(root) {
   padding: 24px;
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 :root[data-theme='light'] .legal-modal { background: rgba(0, 0, 0, 0.35); }
 
@@ -2332,7 +2329,6 @@ html.image-view-transition::view-transition-new(root) {
   box-shadow: var(--card-inset);
   border: 1px solid var(--border);
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   color: var(--text);
   line-height: 1.8em;
 }
@@ -2645,7 +2641,6 @@ html.image-view-transition::view-transition-new(root) {
   border-radius: var(--radius);
   box-shadow: var(--card-inset);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   padding: 32px;
 }
 @media (max-width: 1024px) {
