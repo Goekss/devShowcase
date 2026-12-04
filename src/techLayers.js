@@ -520,7 +520,6 @@ export const LAYERS = [
     diamondCenterX: 650,
     summary: 'Verwaltet Geschäftslogik, Authentifizierung und die Kommunikation zwischen Client, Daten und KI.',
     leftTools: [
-      { id: 'nodejs', name: 'Node.js', role: 'JavaScript-Laufzeit für Server', desc: 'Ermöglicht hochgradig nebenläufige APIs dank eventgetriebener, nicht blockierender I/O.' },
       { id: 'csharp', name: 'C#', role: 'Leitsprache des .NET-Ökosystems', desc: 'Typsicher und objektorientiert für Backend, Desktop und Spiele.' },
       { id: 'dotnet', name: '.NET', role: 'Plattformübergreifende Laufzeit', desc: 'Betreibt Web-, Desktop-, Cloud- und Service-Anwendungen auf einer Plattform.' },
       { id: 'aspnetcore', name: 'ASP.NET Core', role: 'Modernes Web-API-Framework', desc: 'Entwickelt performante, modulare Web-APIs und serverseitige Anwendungen.' },
@@ -528,7 +527,6 @@ export const LAYERS = [
       { id: 'signalr', name: 'SignalR', role: 'Echtzeit-Kommunikationsbibliothek', desc: 'Liefert Live-Benachrichtigungen, Chats und Dashboard-Updates über WebSockets.' },
       { id: 'grpc', name: 'gRPC', role: 'Performantes RPC-Protokoll', desc: 'Ermöglicht latenzarme Kommunikation zwischen Services auf Protobuf-Basis.' },
       { id: 'jwt', name: 'JWT', role: 'Tokenbasierte Authentifizierung', desc: 'Speichert Sitzungsdaten in signierten Tokens für zustandsloses Auth.' },
-      { id: 'express', name: 'Express.js', role: 'Minimalistisches Node.js-Framework', desc: 'Ermöglicht schnelle REST-APIs und Middleware-Ketten mit wenig Overhead.' },
     ],
     rightTools: [],
   },
