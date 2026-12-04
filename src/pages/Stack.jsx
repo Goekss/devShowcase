@@ -1,6 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { CiGrid31 } from 'react-icons/ci'
+import { SlLayers } from 'react-icons/sl'
 import Footer from '../components/Footer.jsx'
 import SplitText from '../components/SplitText.jsx'
+import StackLayers from '../components/StackLayers.jsx'
 import { LOGOS } from '../data.js'
 import { LuFlaskConical, LuBrain } from 'react-icons/lu'
 
@@ -103,7 +106,11 @@ const GROUPS = [
 ]
 
 export default function Stack() {
-  // Görünür alana giren kategori yukarı kayarak belirir (sayfa açılışında da çalışır)
+  // İki mod arasında geçiş: false = mevcut ızgara, true = ikinci görünüm
+  const [secondMode, setSecondMode] = useState(false)
+
+  // Görünür alana giren kategori yukarı kayarak belirir (sayfa açılışında da çalışır).
+  // Mod değişince bölümler yeniden oluştuğu için efekt tekrar çalışmalı.
   useEffect(() => {
     const els = Array.from(document.querySelectorAll('.stack-section'))
     if (!els.length) return undefined
@@ -128,7 +135,15 @@ export default function Stack() {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
     }
-  }, [])
+  }, [secondMode])
+
+  // Mod değişiminde sayfa yüksekliği değişiyor; Lenis'in limitini tazele.
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() =>
+      window.dispatchEvent(new Event('resize')),
+    )
+    return () => window.cancelAnimationFrame(id)
+  }, [secondMode])
 
   const renderSection = (group, groupIndex) => (
     <section
@@ -204,7 +219,33 @@ export default function Stack() {
           <SplitText text="Kompetenzen" mode="letter" />
         </h1>
         <div className="page-body">
-          <div className="stack-grid">{blocks}</div>
+          <div className="view-toggle" role="group" aria-label="Ansicht wechseln">
+            <button
+              type="button"
+              className={`view-toggle-btn${secondMode ? '' : ' is-active'}`}
+              aria-pressed={!secondMode}
+              aria-label="Rasteransicht"
+              title="Rasteransicht"
+              onClick={() => setSecondMode(false)}
+            >
+              <CiGrid31 aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className={`view-toggle-btn${secondMode ? ' is-active' : ''}`}
+              aria-pressed={secondMode}
+              aria-label="Layer-Ansicht"
+              title="Layer-Ansicht"
+              onClick={() => setSecondMode(true)}
+            >
+              <SlLayers aria-hidden="true" />
+            </button>
+          </div>
+          {secondMode ? (
+            <StackLayers />
+          ) : (
+            <div className="stack-grid">{blocks}</div>
+          )}
         </div>
         <Footer />
       </main>
