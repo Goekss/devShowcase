@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
-import { CiGrid31 } from 'react-icons/ci'
-import { SlLayers } from 'react-icons/sl'
 import Footer from '../components/Footer.jsx'
 import SplitText from '../components/SplitText.jsx'
-import StackLayers from '../components/StackLayers.jsx'
+import { LAYERS } from '../techLayers.js'
 import { LOGOS } from '../data.js'
 import { LuFlaskConical, LuBrain } from 'react-icons/lu'
 
@@ -25,9 +23,21 @@ const EXTRA_SRC = {
 
 const src = (name) => LOGO_SRC[name] ?? EXTRA_SRC[name] ?? null
 
+const normalizeName = (value) =>
+  value.toLowerCase().replace(/\.jsx?$/, '').replace(/[^a-z0-9]/g, '')
+
+// Blok 2 katmanlarindaki rol/aciklama metinlerine isimle ulas.
+const TOOL_DETAILS = new Map()
+LAYERS.forEach((layer) => {
+  ;[...layer.leftTools, ...layer.rightTools].forEach((tool) => {
+    const key = normalizeName(tool.name)
+    if (!TOOL_DETAILS.has(key)) TOOL_DETAILS.set(key, tool)
+  })
+})
+
 const GROUPS = [
   {
-    title: 'Backend',
+    title: 'Backend & APIs',
     items: [
       'C#',
       '.NET',
@@ -36,6 +46,7 @@ const GROUPS = [
       { name: 'SignalR', src: `${THE_SVG}/azure-signalr/default.svg` },
       { name: 'gRPC', src: `${THE_SVG}/grpc/default.svg` },
       'JWT',
+      { name: 'FluentValidation', src: LOGO_SRC['.NET'] },
       'Node.js',
       'Express.js',
     ],
@@ -55,42 +66,57 @@ const GROUPS = [
     ],
   },
   {
-    title: 'Datenbanken',
+    title: 'Datenbank & Caching',
     items: [
       { name: 'SQL Server', src: LOGO_SRC.MSSQL },
+      { name: 'MySQL', src: LOGO_SRC.MySQL },
       { name: 'EF Core', src: LOGO_SRC.EFCore },
       'Redis',
+      { name: 'Qdrant', src: LOGO_SRC.Qdrant },
     ],
   },
   {
-    title: 'Desktop',
-    items: ['WPF', 'XAML', 'WinForms'],
+    title: 'Desktop & HMI',
+    items: [
+      'WPF',
+      'XAML',
+      'WinForms',
+      { name: 'TwinCAT 3', src: 'https://api.nuget.org/v3-flatcontainer/beckhoff.twincat.tceventloggeradsproxy.net/2.10.2/icon' },
+    ],
   },
   {
-    title: 'AI & LLM (RAG-Architektur)',
-    items: ['Ollama', 'Qdrant', { name: 'Semantic Kernel', Icon: LuBrain }, 'OpenRouter'],
+    title: 'AI & LLMs (RAG-Architektur)',
+    items: [
+      'Ollama',
+      { name: 'Gemini', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/gemini/default.svg' },
+      { name: 'Semantic Kernel', Icon: LuBrain },
+      'OpenRouter',
+      'Hugging Face',
+      'GitHub Copilot',
+      'DeepSeek',
+      { name: 'Kimi K3', src: `${THE_SVG}/kimi/default.svg`, tone: 'black' },
+      { name: 'Qwen 3.8', src: `${THE_SVG}/qwen/default.svg` },
+      { name: 'Fable 5', src: `${THE_SVG}/claude/default.svg` },
+    ],
   },
   {
-    title: 'Testing',
-    items: [{ name: 'xUnit', Icon: LuFlaskConical }, 'Vitest', 'Moq', 'Postman'],
+    title: 'Testing & CI/CD',
+    items: [{ name: 'xUnit', Icon: LuFlaskConical }, 'Vitest', 'Moq', 'Postman', 'GitHub Actions'],
   },
   {
-    title: 'DevOps & Cloud & Werkzeuge',
+    title: 'Cloud & Deployment & Observability',
     items: [
       'Docker',
       'GitHub',
-      'GitHub Actions',
       'Git',
       'Azure',
       'Vercel',
-      'Hugging Face',
+      { name: 'GitHub Pages', src: LOGO_SRC.GitHub, tone: LOGO_TONE.GitHub },
       'Google Analytics',
       'npm',
       'Visual Studio',
       'VS Code',
-      'GitHub Copilot',
       'Cursor',
-      'DeepSeek',
       'AntiGravity',
     ],
   },
@@ -106,11 +132,9 @@ const GROUPS = [
 ]
 
 export default function Stack() {
-  // İki mod arasında geçiş: false = mevcut ızgara, true = ikinci görünüm
-  const [secondMode, setSecondMode] = useState(false)
+  const [selected, setSelected] = useState(null)
 
   // Görünür alana giren kategori yukarı kayarak belirir (sayfa açılışında da çalışır).
-  // Mod değişince bölümler yeniden oluştuğu için efekt tekrar çalışmalı.
   useEffect(() => {
     const els = Array.from(document.querySelectorAll('.stack-section'))
     if (!els.length) return undefined
@@ -135,15 +159,26 @@ export default function Stack() {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
     }
-  }, [secondMode])
+  }, [])
 
-  // Mod değişiminde sayfa yüksekliği değişiyor; Lenis'in limitini tazele.
+  // Blok 2'deki bilgi paneli: secim varken Escape ve disari tiklama kapatir.
   useEffect(() => {
-    const id = window.requestAnimationFrame(() =>
-      window.dispatchEvent(new Event('resize')),
-    )
-    return () => window.cancelAnimationFrame(id)
-  }, [secondMode])
+    if (!selected) return undefined
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelected(null)
+    }
+    const onPointerDown = (e) => {
+      if (typeof e.target.closest !== 'function') return
+      if (e.target.closest('.tsl-inspector, .stack-item, .stack-section-title')) return
+      setSelected(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
+  }, [selected])
 
   const renderSection = (group, groupIndex) => (
     <section
@@ -151,16 +186,45 @@ export default function Stack() {
       key={group.title}
       style={{ '--i': groupIndex }}
     >
-      <h2 className="stack-section-title">{group.title}</h2>
+      <h2
+        className="stack-section-title"
+        role="button"
+        tabIndex={0}
+        onClick={() => setSelected({ group: group.title })}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            setSelected({ group: group.title })
+          }
+        }}
+      >
+        {group.title}
+      </h2>
       <div className="stack-icons">
         {group.items.map((entry, itemIndex) => {
           const name = typeof entry === 'string' ? entry : entry.name
           const note = typeof entry === 'string' ? null : entry.note
+          const tone = typeof entry === 'string' ? LOGO_TONE[name] : (entry.tone ?? LOGO_TONE[name])
           const Icon = entry.Icon ?? null
           const iconSrc = Icon ? null : (entry.src ?? src(name))
           if (!Icon && !iconSrc) return null
+          const isSelected = selected?.group === group.title && selected?.name === name
           return (
-            <div className={`stack-item${group.boxed ? ' stack-item--boxed' : ''}`} key={name} style={{ '--j': itemIndex }}>
+            <div
+              className={`stack-item${group.boxed ? ' stack-item--boxed' : ''}${isSelected ? ' is-selected' : ''}`}
+              key={name}
+              style={{ '--j': itemIndex }}
+              role="button"
+              tabIndex={0}
+              aria-pressed={isSelected}
+              onClick={() => setSelected({ group: group.title, name })}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setSelected({ group: group.title, name })
+                }
+              }}
+            >
               {Icon ? (
                 <Icon className="stack-item-stroke" aria-hidden="true" />
               ) : (
@@ -169,7 +233,7 @@ export default function Stack() {
                   alt={name}
                   loading="lazy"
                   className={[
-                    LOGO_TONE[name] ? `logo-tone-${LOGO_TONE[name]}` : '',
+                    tone ? `logo-tone-${tone}` : '',
                     name === 'gRPC' ? 'stack-item-img--grpc logo-tone-white' : '',
                   ].filter(Boolean).join(' ') || undefined}
                 />
@@ -184,7 +248,7 @@ export default function Stack() {
   )
 
   // Ana sayfa ızgarasıyla aynı dağılım:
-  // 1. satır → 3 kolon (Backend/Frontend) + 1 kolon (Datenbanken)
+  // 1. satır → 3 kolon (Backend/Frontend) + 1 kolon (Datenbank & Caching)
   // 2. satır → 2 kolon (DevOps) + iki dar kolon, her biri kartları alt alta taşır
   const card = (titles, className) => (
     <div className={`stack-card ${className}`} key={titles.join('-')}>
@@ -198,19 +262,56 @@ export default function Stack() {
 
   const blocks = (
     <>
-      {card(['Backend', 'Frontend'], 'stack-card--backend')}
-      {card(['Datenbanken'], 'stack-card--db')}
-      {card(['DevOps & Cloud & Werkzeuge'], 'stack-card--devops')}
+      {card(['Backend & APIs', 'Frontend'], 'stack-card--backend')}
+      {card(['AI & LLMs (RAG-Architektur)'], 'stack-card--db')}
+      {card(['Cloud & Deployment & Observability'], 'stack-card--devops')}
       <div className="stack-side stack-side--desktop">
-        {card(['Desktop'], 'stack-card--side')}
+        {card(['Desktop & HMI'], 'stack-card--side')}
         {card(['Weiterbildung'], 'stack-card--side')}
       </div>
       <div className="stack-side stack-side--ai">
-        {card(['AI & LLM (RAG-Architektur)'], 'stack-card--side')}
-        {card(['Testing'], 'stack-card--side')}
+        {card(['Datenbank & Caching'], 'stack-card--side')}
+        {card(['Testing & CI/CD'], 'stack-card--side')}
       </div>
     </>
   )
+
+  const activeGroup = selected ? GROUPS.find((g) => g.title === selected.group) : null
+  const activeItem =
+    activeGroup && selected?.name
+      ? activeGroup.items.find(
+          (item) => (typeof item === 'string' ? item : item.name) === selected.name,
+        )
+      : null
+  let detail = null
+  if (activeGroup) {
+    const tool = selected.name ? TOOL_DETAILS.get(normalizeName(selected.name)) : null
+    const note = activeItem && typeof activeItem !== 'string' ? activeItem.note : null
+    let Icon = null
+    let iconSrc = null
+    if (activeItem) {
+      if (typeof activeItem === 'string') {
+        iconSrc = src(activeItem)
+      } else {
+        Icon = activeItem.Icon ?? null
+        iconSrc = Icon ? null : (activeItem.src ?? src(activeItem.name))
+      }
+    }
+    detail = {
+      tag: activeItem ? activeGroup.title : 'Kompetenzbereich',
+      title: activeItem ? selected.name : activeGroup.title,
+      desc: tool?.desc ?? note ?? '',
+      role: tool
+        ? `Rolle: ${tool.role}`
+        : activeItem
+          ? ''
+          : `Tools: ${activeGroup.items
+              .map((item) => (typeof item === 'string' ? item : item.name))
+              .join(' • ')}`,
+      Icon,
+      iconSrc,
+    }
+  }
 
   return (
     <div className="app">
@@ -219,36 +320,47 @@ export default function Stack() {
           <SplitText text="Kompetenzen" mode="letter" />
         </h1>
         <div className="page-body">
-          <div className="view-toggle" role="group" aria-label="Ansicht wechseln">
-            <button
-              type="button"
-              className={`view-toggle-btn${secondMode ? '' : ' is-active'}`}
-              aria-pressed={!secondMode}
-              aria-label="Rasteransicht"
-              title="Rasteransicht"
-              onClick={() => setSecondMode(false)}
-            >
-              <CiGrid31 aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className={`view-toggle-btn${secondMode ? ' is-active' : ''}`}
-              aria-pressed={secondMode}
-              aria-label="Layer-Ansicht"
-              title="Layer-Ansicht"
-              onClick={() => setSecondMode(true)}
-            >
-              <SlLayers aria-hidden="true" />
-            </button>
-          </div>
-          {secondMode ? (
-            <StackLayers />
-          ) : (
-            <div className="stack-grid">{blocks}</div>
-          )}
+          <div className="stack-grid">{blocks}</div>
         </div>
         <Footer />
       </main>
+      <aside
+        className={`tsl-inspector${detail ? ' is-visible' : ''}`}
+        aria-live="polite"
+        aria-hidden={detail ? undefined : 'true'}
+      >
+          {detail && (
+            <>
+              <div className="tsl-inspector-header">
+                {(detail.Icon || detail.iconSrc) && (
+                  <div className="tsl-inspector-icon">
+                    {detail.Icon ? (
+                      <detail.Icon aria-hidden="true" />
+                    ) : (
+                      <img className="tsl-tool-img" src={detail.iconSrc} alt="" />
+                    )}
+                  </div>
+                )}
+                <div className="tsl-inspector-meta">
+                  <span className="tsl-inspector-tag" style={{ background: '#eff6ff' }}>
+                    {detail.tag}
+                  </span>
+                  <h3 className="tsl-inspector-title">{detail.title}</h3>
+                </div>
+                <button
+                  type="button"
+                  className="tsl-inspector-close"
+                  aria-label="Schließen"
+                  onClick={() => setSelected(null)}
+                >
+                  &times;
+                </button>
+              </div>
+              {detail.desc && <p className="tsl-inspector-desc">{detail.desc}</p>}
+              {detail.role && <div className="tsl-inspector-role">{detail.role}</div>}
+            </>
+          )}
+      </aside>
     </div>
   )
 }

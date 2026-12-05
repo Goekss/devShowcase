@@ -124,47 +124,32 @@ export default function Hero() {
 }
 
 export function LogoMarquee() {
-  // Hangi satırdaki (top/bottom) hangi ikonun üzerinde olduğumuzu tutuyoruz:
-  // aynı logo iki satırda da olduğu için sadece index yetmiyordu.
   const [hovered, setHovered] = useState(null)
   const track = [...LOGOS, ...LOGOS]
-  const pausedTop = hovered?.row === 'top'
-  const pausedBottom = hovered?.row === 'bottom'
-
-  const renderTiles = (row) =>
-    track.map((logo, i) => {
-      const active = hovered?.row === row && hovered.index === i
-      return (
-        <span
-          className={`ticker-tile${active ? ' active' : ''}`}
-          key={`${row}-${i}`}
-          onMouseEnter={() => setHovered({ row, index: i })}
-          onMouseLeave={() => setHovered(null)}
-        >
-          <img
-            src={logo.src}
-            alt={`${logo.name} logo`}
-            className={logo.tone ? `logo-tone-${logo.tone}` : undefined}
-            loading="lazy"
-          />
-          {active && <span className="ticker-name">{logo.name}</span>}
-        </span>
-      )
-    })
 
   return (
     <div className="ticker">
-
-      {/* Üst sıra */}
-      <div className={`ticker-track${pausedTop ? ' paused' : ''}`}>
-        {renderTiles('top')}
+      <div className={`ticker-track${hovered !== null ? ' paused' : ''}`}>
+        {track.map((logo, i) => {
+          const active = hovered === i
+          return (
+            <span
+              className={`ticker-tile${active ? ' active' : ''}`}
+              key={i}
+              onMouseEnter={() => setHovered(i)}
+              onMouseLeave={() => setHovered(null)}
+            >
+              <img
+                src={logo.src}
+                alt={`${logo.name} logo`}
+                className={logo.tone ? `logo-tone-${logo.tone}` : undefined}
+                loading="lazy"
+              />
+              {active && <span className="ticker-name">{logo.name}</span>}
+            </span>
+          )
+        })}
       </div>
-
-      {/* Alt sıra */}
-      <div className={`ticker-track reverse${pausedBottom ? ' paused' : ''}`}>
-        {renderTiles('bottom')}
-      </div>
-
     </div>
   )
 }

@@ -870,7 +870,7 @@ background: rgb(148, 0, 231);
 .card-stack .ticker {
   position: absolute;
   top: 0;
-  bottom: 56px;
+  bottom: 0;
   left: -5%;
   width: 110%;
   height: auto;
@@ -881,10 +881,6 @@ background: rgb(148, 0, 231);
   z-index: 2;
   margin-top: 0;
   transform: none;
-}
-/* Flache Fenster: nur eine Logo-Reihe, damit die Karte nicht überlaeuft. */
-@media (max-height: 860px) {
-  .card-stack .ticker-track.reverse { display: none; }
 }
 .card-resume { flex: 1; }
 
@@ -911,10 +907,9 @@ background: rgb(148, 0, 231);
   .card-stack { justify-content: flex-end; }
   .card-stack .card-title { margin-top: 10px; transform: none; }
   .card-stack .ticker { min-height: 0; gap: 0; }
-  .card-stack .ticker-track.reverse { display: none; }
 }
 
-/* ---------- Double Logo Ticker ---------- */
+/* ---------- Logo Ticker ---------- */
 .ticker {
   position: relative;
   width: 110%;
@@ -932,18 +927,11 @@ background: rgb(148, 0, 231);
 
 .ticker-track {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   width: max-content;
   flex: none;
   animation: scroll 64s linear infinite ;
 }
-
-.ticker-track.reverse {
-  
-
-  animation: scroll-reverse 64s linear infinite;
-}
-
 
 @keyframes scroll {
   from {
@@ -954,29 +942,21 @@ background: rgb(148, 0, 231);
   }
 }
 
-@keyframes scroll-reverse {
-  from {
-    transform: translateX(-40%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
 .ticker-tile {
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 4.5rem;
+  height: 4.5rem;
   flex: none;
-  /*border-radius: 5px;
-  background: var(--chip);*/
+  background:var(--card);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 30px;
 }
 
 .ticker-tile img {
-  width: 20px;
-  height: 20px;
+  width: 2.1rem;
+  height: 2.1rem;
   
   object-fit: contain;
 }
@@ -1004,6 +984,7 @@ background: rgb(148, 0, 231);
   white-space: nowrap;
   z-index: 2;
   padding: 1px 5px;
+  margin-bottom: 35px;
   border-radius: 5px;
   background: var(--card);
 }
@@ -2555,6 +2536,12 @@ html.image-view-transition::view-transition-new(root) {
   letter-spacing: -0.02em;
   color: var(--text);
   margin-bottom: 20px;
+  cursor: pointer;
+}
+.stack-section-title:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 .stack-icons {
   display: grid;
@@ -2568,6 +2555,12 @@ html.image-view-transition::view-transition-new(root) {
   justify-content: flex-start;
   gap: 6px;
   padding: 4px 0;
+  cursor: pointer;
+}
+.stack-item:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 .stack-item img {
   width: 28px;
@@ -2613,10 +2606,10 @@ html.image-view-transition::view-transition-new(root) {
   min-height: 0;
 }
 .stack-item--boxed {
-  background: var(--card);
+  background: none;
   border-radius: 14px;
   padding: 12px 8px;
-  box-shadow: var(--card-inset);
+  
 }
 @media (max-width: 699px) {
   .stack-page .page-body { gap: 40px; padding: 32px 1.25rem 64px; }
@@ -2894,4 +2887,111 @@ html.image-view-transition::view-transition-new(root) {
   .sitemap-label--root { font-size: 19px; }
   .sitemap-path { font-size: 11.5px; }
   .sitemap-toggle { gap: 8px; }
+}
+
+/* ---------- Kompetenzen: bilgi paneli ---------- */
+.tsl-inspector {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  width: 350px;
+  max-width: calc(100vw - 40px);
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  box-shadow: 0 20px 35px -10px rgba(17, 24, 39, 0.22);
+  color: #141b2d;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(130%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease,
+    visibility 0.28s ease;
+}
+.tsl-inspector.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.tsl-inspector-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.tsl-inspector-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 6px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+}
+.tsl-inspector-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tsl-inspector-icon .tsl-tool-img {
+  width: 100%;
+  height: 100%;
+}
+.tsl-inspector-meta {
+  flex: 1;
+  min-width: 0;
+}
+.tsl-inspector-tag {
+  display: inline-block;
+  margin-bottom: 3px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #111827;
+  border-radius: 999px;
+}
+.tsl-inspector-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #111827;
+}
+.tsl-inspector-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  color: #4b5563;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tsl-inspector-close:hover {
+  background: #e5e7eb;
+  color: #111827;
+}
+.tsl-inspector-desc {
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #374151;
+}
+.tsl-inspector-role {
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border-radius: 8px;
 }

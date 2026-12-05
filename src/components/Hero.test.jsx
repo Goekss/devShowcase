@@ -3,33 +3,35 @@ import { fireEvent, render } from '@testing-library/react'
 import { LogoMarquee } from './Hero.jsx'
 
 describe('LogoMarquee', () => {
-  it('hover edilen ikonun adı sadece bir kez, o satırda gösterilir', () => {
+  it('tek satır ikon zinciri render eder', () => {
     const { container } = render(<LogoMarquee />)
-    const [topTrack, bottomTrack] = container.querySelectorAll('.ticker-track')
-    const topTiles = topTrack.querySelectorAll('.ticker-tile')
+    expect(container.querySelectorAll('.ticker-track')).toHaveLength(1)
+    expect(container.querySelectorAll('.ticker-track.reverse')).toHaveLength(0)
+  })
 
-    fireEvent.mouseEnter(topTiles[1])
+  it('hover edilen ikonun adı gösterilir ve zincir durur', () => {
+    const { container } = render(<LogoMarquee />)
+    const track = container.querySelector('.ticker-track')
+    const tiles = track.querySelectorAll('.ticker-tile')
+
+    fireEvent.mouseEnter(tiles[1])
 
     expect(container.querySelectorAll('.ticker-name')).toHaveLength(1)
     expect(container.querySelector('.ticker-name')).toHaveTextContent(
-      topTiles[1].querySelector('img').alt.replace(/ logo$/, '')
+      tiles[1].querySelector('img').alt.replace(/ logo$/, '')
     )
-    expect(topTrack).toHaveClass('paused')
-    expect(bottomTrack).not.toHaveClass('paused')
+    expect(track).toHaveClass('paused')
   })
 
-  it('aynı logo alt satırda hover edilince üst satırdaki isim görünmez', () => {
+  it('hover bitince isim gizlenir ve zincir tekrar akar', () => {
     const { container } = render(<LogoMarquee />)
-    const [topTrack, bottomTrack] = container.querySelectorAll('.ticker-track')
-    const topTiles = topTrack.querySelectorAll('.ticker-tile')
-    const bottomTiles = bottomTrack.querySelectorAll('.ticker-tile')
+    const track = container.querySelector('.ticker-track')
+    const tile = track.querySelectorAll('.ticker-tile')[0]
 
-    fireEvent.mouseEnter(topTiles[0])
-    fireEvent.mouseLeave(topTiles[0])
-    fireEvent.mouseEnter(bottomTiles[0])
+    fireEvent.mouseEnter(tile)
+    fireEvent.mouseLeave(tile)
 
-    expect(container.querySelectorAll('.ticker-name')).toHaveLength(1)
-    expect(topTrack).not.toHaveClass('paused')
-    expect(bottomTrack).toHaveClass('paused')
+    expect(container.querySelectorAll('.ticker-name')).toHaveLength(0)
+    expect(track).not.toHaveClass('paused')
   })
 })

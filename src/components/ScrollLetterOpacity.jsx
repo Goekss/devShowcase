@@ -1,15 +1,9 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v))
 
-const isMobileViewport = () =>
-  typeof window !== 'undefined' && window.matchMedia('(max-width: 699px)').matches
-
 export default function ScrollLetterOpacity({ text, className = '', offset = 0 }) {
   const ref = useRef(null)
-  // Mobile: gleicher Effekt, aber über eine Maske statt tausender <span>.
-  // Messbar deutlich weniger Layout-/Paint-Arbeit auf dem Handy.
-  const [simple] = useState(isMobileViewport)
 
   useEffect(() => {
     const root = ref.current
@@ -38,33 +32,7 @@ export default function ScrollLetterOpacity({ text, className = '', offset = 0 }
     let autoDone = false
     let startAt = performance.now()
 
-    // --- Mobile: ein einziger Maskenwert -------------------------------------
-    if (simple) {
-      const paintMask = (p) => root.style.setProperty('--so-progress', clamp(p).toFixed(4))
-      const updateMask = () => paintMask(scrollProgress())
-      let maskRaf = 0
-      const autoMaskTick = (now) => {
-        const target = scrollProgress()
-        const t = clamp((now - startAt) / AUTO_MS)
-        paintMask(easeInOut(t) * target)
-        if (t < 1) maskRaf = requestAnimationFrame(autoMaskTick)
-        else updateMask()
-      }
-      autoMaskTick(startAt)
-      const onScroll = () => {
-        cancelAnimationFrame(maskRaf)
-        updateMask()
-      }
-      window.addEventListener('scroll', onScroll, { passive: true })
-      window.addEventListener('resize', updateMask)
-      return () => {
-        cancelAnimationFrame(maskRaf)
-        window.removeEventListener('scroll', onScroll)
-        window.removeEventListener('resize', updateMask)
-      }
-    }
-
-    // --- Desktop: Buchstabe für Buchstabe ------------------------------------
+    // --- Buchstabe für Buchstabe (Desktop und Mobil identisch) ----------------
     const chars = Array.from(root.querySelectorAll('.so-ch'))
     const total = chars.length
     if (!total) return
@@ -145,15 +113,7 @@ export default function ScrollLetterOpacity({ text, className = '', offset = 0 }
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', schedule)
     }
-  }, [text, offset, simple])
-
-  if (simple) {
-    return (
-      <p className={`${className} so-reveal`} ref={ref}>
-        {text}
-      </p>
-    )
-  }
+  }, [text, offset])
 
   const lines = text.split('\n')
 
