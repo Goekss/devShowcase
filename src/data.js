@@ -311,7 +311,7 @@ export const PROJECT_STATUS = {
 
 export const CONTACT = {
   email: 'gokhanbicer@mail.de',
-  phone: '12345678',
+  phone: '+49 152 38994294',
   twitter: '@Goekss',
   instagram: '-',
   linkedin: '@gökhan bicer',
