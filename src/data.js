@@ -193,7 +193,7 @@ export const LOESUNGEN = [
     ergebnis: "Funktionsfähige SaaS-Basis mit 10+ Fachmodulen (Kunden, Filialen, Ansprechpartner, Projekte, Tickets, Chat, Berichte, Dashboard; Abrechnung als Prototyp). Sicherheitsmechanismen sind durch 61 automatisierte xUnit-Tests abgesichert, darunter gezielte Isolations- und Eigentümertests. ViKa-Agent für Kanban, Berichte, E-Mail-Versand (SMS über austauschbaren Adapter), Erinnerungen und Termine inkl. Freigabeworkflow und Hintergrund-Worker; Modellwechsel ohne Code über Konfiguration (<code>Vika__Model</code>). Vollständig per Docker Compose reproduzierbar &ndash; die Datenverarbeitung bleibt lokal im Haus; Azure-Deployment via Compose vorbereitet.",
     rolle: "Eigenverantwortliche Konzeption und Full-Stack-Umsetzung: API- und Datenmodellierung in .NET 9, RAG-Pipeline-Integration sowie modulare Frontend-Entwicklung in React.",
     tech: "C#, .NET 9, JavaScript, React, Vite, SignalR, ASP.NET Core Web API, EF Core, FluentValidation, MailKit, VS Code, SQL Server 2022, ASP.NET Core Identity, JWT, 2FA, Redis, Visual Studio, Ollama, Qdrant, Serilog, xUnit, Vitest, Postman, Git, GitHub, GitHub Actions, Docker Compose, Azure",
-    status: "ongoing",
+    status: "completed",
     github: "https://github.com/Goekss/Vista.CoreX",
     kategorie: "business-crm"
   },
