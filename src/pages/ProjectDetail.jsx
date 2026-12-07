@@ -1,9 +1,10 @@
 import { useParams, Link } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import Footer from '../components/Footer.jsx'
 import { ArrowIcon } from '../components/ArrowIcon.jsx'
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu'
+import useSlideUp from '../useSlideUp.js'
 import { LOESUNGEN, PROJECT_STATUS } from '../data.js'
 import CategoryTag from '../components/CategoryTag.jsx'
 import RichText from '../components/RichText.jsx'
@@ -73,29 +74,10 @@ export default function ProjectDetail() {
   const goTo = (dir) => changeSlide(slide + dir)
 
   // About sayfasındaki slide-up efekti: bölümler görünür alana girince yukarı kayar
-  useEffect(() => {
-    const els = document.querySelectorAll(
-      '.detail-facts-row, .detail-ticker, .detail-sections .detail-section, .detail-bottom',
-    )
-    if (!els.length) return undefined
-    if (typeof IntersectionObserver === 'undefined') {
-      els.forEach((el) => el.classList.add('in'))
-      return undefined
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in')
-            io.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.15 },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [slug])
+  useSlideUp(
+    '.detail-facts-row, .detail-ticker, .detail-sections .detail-section, .detail-bottom',
+    [slug],
+  )
 
   return (
     <div className="app">

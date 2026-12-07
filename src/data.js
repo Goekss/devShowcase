@@ -1,6 +1,6 @@
 ﻿export const SITE = {
   name: 'Onur Gökhan Bicer',
-  role: 'Junior Full-Stack Softwareentwickler',
+  role: 'Full-Stack Softwareentwickler',
   city: 'Stuttgart',
   title: 'Onur Gökhan Bicer',
 }
@@ -84,7 +84,7 @@ export const FOOTER_ICON = [
 ];
 
 
-export const RESUME_URL = '#00000'
+export const RESUME_URL = '/Lebenslauf_Onur_Bicer.pdf'
 
 
 export const TESTIMONIALS = [

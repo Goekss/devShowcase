@@ -109,8 +109,6 @@ export default function Hero() {
           <a
             className="card card-resume"
             href={RESUME_URL}
-            target="_blank"
-            rel="noreferrer"
             onMouseEnter={() => setHovered('Resume')}
             onMouseLeave={() => setHovered(null)}
           >

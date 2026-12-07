@@ -260,6 +260,14 @@ img { animation: imgIn 0.9s ease both; }
 .portfolio-grid .project:nth-child(4) { animation-delay: 0.36s; }
 .portfolio-grid .project:nth-child(5) { animation-delay: 0.44s; }
 
+/* Portfolio: Projektkarten mit Slide-up (analog "Über mich") */
+.portfolio-grid .project {
+  animation: none;
+  transform: translateY(100px);
+  transition: transform 0.4s ease;
+}
+.portfolio-grid .project.in { transform: translateY(0); }
+
 .contact-grid > * { animation: riseIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
 .contact-grid > *:nth-child(1) { animation-delay: 0.1s; }
 .contact-grid > *:nth-child(2) { animation-delay: 0.22s; }
@@ -1944,6 +1952,12 @@ background: rgb(148, 0, 231);
 }
 /* ViKa-Agent: durchlaufende Signalwelle zu Kanban, E-Mail, SMS, Erinnerung und Termin */
 .vika-flow {
+  /* Geometrie zentral: die Pfade der Signale werden daraus berechnet. */
+  --vika-node: 26px;
+  --vika-wire: 26px;
+  --vika-fork: 26px;
+  --vika-fork-h: 62px;
+
   position: relative;
   display: flex;
   flex-wrap: nowrap;
@@ -1952,27 +1966,35 @@ background: rgb(148, 0, 231);
   max-width: 100%;
   margin-top: 10px;
 }
-/* Gleichmaessig verteilte Welle: konstante Geschwindigkeit ueber die ganze Kette */
+.vika-trail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+/* Signal startet am ViKa-Hub und laeuft ueber Stamm, Gabel und Zinken bis zum letzten Ziel */
 .vika-dot {
   position: absolute;
-  top: 50%;
+  top: 0;
   left: 0;
   width: 5px;
   height: 5px;
-  margin-top: -2.5px;
   border-radius: 50%;
   background: #05e723;
   box-shadow: 0 0 6px rgba(5, 231, 35, 0.9);
   opacity: 0;
+  offset-path: var(--vika-dot-path);
+  offset-distance: 0%;
+  offset-rotate: 0deg;
   z-index: 3;
-  animation: vika-stream 3s linear infinite;
+  animation: vika-signal 3s linear infinite;
   animation-delay: calc(var(--k) * 1s);
 }
-@keyframes vika-stream {
-  0% { opacity: 0; left: 0; }
+@keyframes vika-signal {
+  0% { offset-distance: 0%; opacity: 0; }
   4% { opacity: 1; }
-  94% { opacity: 1; left: calc(100% - 5px); }
-  98%, 100% { opacity: 0; left: calc(100% - 5px); }
+  94% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
 }
 .vika-hub {
   position: relative;
@@ -1994,10 +2016,27 @@ background: rgb(148, 0, 231);
 .vika-hub svg { width: 20px; height: 20px; }
 .vika-wire {
   position: relative;
-  width: 26px;
+  width: var(--vika-wire);
   height: 1px;
   background: var(--border);
   flex: none;
+}
+/* Gabelung: ein Stamm, zwei weiche Zinken (oben 2 Ziele, unten 3) */
+.vika-fork {
+  flex: none;
+  width: var(--vika-fork);
+  height: var(--vika-fork-h);
+  color: var(--border);
+}
+.vika-branches {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--vika-fork-h) - 2 * var(--vika-node));
+}
+.vika-branch {
+  display: flex;
+  align-items: center;
 }
 .vika-node {
   position: relative;
@@ -2005,15 +2044,14 @@ background: rgb(148, 0, 231);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: var(--vika-node);
+  height: var(--vika-node);
   border-radius: 8px;
   background: var(--chip);
   border: 1px solid var(--border);
   color: var(--text);
   flex: none;
   animation: vika-node-ping 1s ease-in-out infinite;
-  animation-delay: calc(0.775s + var(--i) * 0.442s);
 }
 .vika-node svg { width: 16px; height: 16px; }
 @keyframes vika-node-ping {
@@ -2021,10 +2059,14 @@ background: rgb(148, 0, 231);
   10% { box-shadow: 0 0 0 1px rgba(5, 231, 35, 0.5), 0 0 10px rgba(5, 231, 35, 0.45); border-color: rgba(5, 231, 35, 0.55); }
 }
 @media (max-width: 699px) {
+  .vika-flow {
+    --vika-node: 22px;
+    --vika-wire: 14px;
+    --vika-fork: 20px;
+    --vika-fork-h: 52px;
+  }
   .vika-hub { font-size: 11px; padding: 4px 9px; }
   .vika-hub svg { width: 16px; height: 16px; }
-  .vika-wire { width: 14px; }
-  .vika-node { width: 22px; height: 22px; }
   .vika-node svg { width: 14px; height: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2069,6 +2111,10 @@ background: rgb(148, 0, 231);
 }
 .detail-nav-line {
   display: block;
+  /* Hält den Text dauerhaft auf einer eigenen Ebene: sonst wird der Glyphen-
+     Raster beim Ende der Transition neu berechnet und die Schrift springt
+     sichtbar (1px kleiner/dünner). */
+  will-change: transform, opacity;
   transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.5s ease;
 }
 .detail-nav-line:last-child {

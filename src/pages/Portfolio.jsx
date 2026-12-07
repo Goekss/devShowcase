@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Footer from '../components/Footer.jsx'
 import SplitText from '../components/SplitText.jsx'
 import ScrollLetterOpacity from '../components/ScrollLetterOpacity.jsx'
+import useSlideUp from '../useSlideUp.js'
 import { LOESUNGEN } from '../data.js'
 import CategoryTag from '../components/CategoryTag.jsx'
 
@@ -18,6 +19,8 @@ const AiIcon = (props) => (
 )
 
 export default function Portfolio() {
+  useSlideUp('.portfolio-grid .project')
+
   return (
     <div className="app">
       

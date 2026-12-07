@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
 import Footer from '../components/Footer.jsx'
 import SplitText from '../components/SplitText.jsx'
 import ScrollLetterOpacity from '../components/ScrollLetterOpacity.jsx'
+import useSlideUp from '../useSlideUp.js'
 import { TESTIMONIALS, EXPERIENCE, SKILLS } from '../data.js'
 
 function SkillsTicker() {
@@ -22,28 +22,7 @@ function SkillsTicker() {
 }
 
 export default function About() {
-  useEffect(() => {
-    const els = document.querySelectorAll(
-      '.testimonials .testimonial, .experience .exp-row',
-    )
-    if (typeof IntersectionObserver === 'undefined') {
-      els.forEach((el) => el.classList.add('in'))
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in')
-            io.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.15 },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
+  useSlideUp('.testimonials .testimonial, .experience .exp-row')
 
   return (
     <div className="app">
