@@ -94,9 +94,9 @@ const GROUPS = [
       'Hugging Face',
       'GitHub Copilot',
       'DeepSeek',
-      { name: 'Kimi K3', src: `${THE_SVG}/kimi/default.svg`, tone: 'black' },
+      { name: 'Codex', src: `${THE_SVG}/codex/default.svg`, tone: 'black' },
       { name: 'Qwen 3.8', src: `${THE_SVG}/qwen/default.svg` },
-      { name: 'Fable 5', src: `${THE_SVG}/claude/default.svg` },
+      { name: 'Claude', src: `${THE_SVG}/claude/default.svg` },
     ],
   },
   {
@@ -320,6 +320,9 @@ export default function Stack() {
           <SplitText text="Kompetenzen" mode="letter" />
         </h1>
         <div className="page-body">
+          <p className="stack-note">
+            Meine Backend-Projekte entstehen mit .NET und C#, die Frontends in React.
+          </p>
           <div className="stack-grid">{blocks}</div>
         </div>
         <Footer />

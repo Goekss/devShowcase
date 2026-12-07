@@ -1,6 +1,6 @@
 ﻿export const SITE = {
   name: 'Onur Gökhan Bicer',
-  role: 'Full-Stack Softwareentwickler',
+  role: 'Junior Full-Stack Softwareentwickler',
   city: 'Stuttgart',
   title: 'Onur Gökhan Bicer',
 }
@@ -187,12 +187,12 @@ export const LOESUNGEN = [
       { src: "projekte/CoreXDark.png", alt: "Vista.CoreX – Dashboard im Dark Mode" },
       { src: "projekte/CoreXLight.png", alt: "Vista.CoreX – Dashboard im Light Mode" }
     ],
-    lead: "Modulare B2B-SaaS-Lösung für KMU mit entkoppeltem C#/.NET 9 Backend und React-Frontend. Ergänzt durch einen lokalen RAG-Assistenten, um Datenverarbeitung ohne Drittanbieter-Cloud im eigenen Netzwerk zu halten.",
+    lead: "Modulare B2B-SaaS-Lösung für KMU mit entkoppeltem C#/.NET 9 Backend und React-Frontend. Ergänzt durch einen lokalen RAG-Assistenten, um Datenverarbeitung ohne Drittanbieter-Cloud im eigenen Netzwerk zu halten &mdash; <strong>GENEHMIGEN SIE &ndash; ViKa automatisiert für Sie Kanban, Berichte, E-Mail-Versand (SMS über austauschbaren Adapter), Erinnerungen und Termine.<vika-flow /></strong>",
     problem: "KMU stehen vor dem Dilemma, KI-Funktionen auf internen Dokumenten nutzen zu wollen, während sensible Geschäftsdaten aus Datenschutz- und Compliance-Gründen nicht an externe Cloud-APIs abfließen dürfen.",
-    ansatz: "Privacy-by-Design: Lokale Inferenz über <code>Ollama</code> und <code>Qdrant</code>, orchestriert via <code>Semantic Kernel</code>. Das Backend erzwingt strikte Mandantentrennung direkt über globale EF Core Query Filter. Entkoppelte React-SPA mit SignalR-WebSockets für Echtzeit-Interaktion.",
-    ergebnis: "Funktionsfähige SaaS-Basis mit 10+ Fachmodulen (Kunden, Tickets, Projekte, Chat). Mandanten-Isolation durch 6 xUnit-Integrationstests abgesichert. Vollständig per Docker Compose reproduzierbar &ndash; die Datenverarbeitung bleibt lokal im Haus.",
+    ansatz: "Privacy-by-Design: Lokale Inferenz über <code>Ollama</code> und <code>Qdrant</code>, orchestriert via <code>Semantic Kernel</code>. Das Backend erzwingt strikte Mandantentrennung direkt über globale EF Core Query Filter, ergänzt durch Eigentumsprüfungen bei Schreibzugriffen (<code>403</code>). Entkoppelte React-SPA mit SignalR-WebSockets für Echtzeit-Interaktion. Der KI-Assistent arbeitet mit freigabepflichtigen Agent-Aktionen (Human-in-the-Loop), damit E-Mails, Termine oder Boards nie unkontrolliert ausgeführt werden.",
+    ergebnis: "Funktionsfähige SaaS-Basis mit 10+ Fachmodulen (Kunden, Filialen, Ansprechpartner, Projekte, Tickets, Chat, Berichte, Dashboard; Abrechnung als Prototyp). Sicherheitsmechanismen sind durch 61 automatisierte xUnit-Tests abgesichert, darunter gezielte Isolations- und Eigentümertests. ViKa-Agent für Kanban, Berichte, E-Mail-Versand (SMS über austauschbaren Adapter), Erinnerungen und Termine inkl. Freigabeworkflow und Hintergrund-Worker; Modellwechsel ohne Code über Konfiguration (<code>Vika__Model</code>). Vollständig per Docker Compose reproduzierbar &ndash; die Datenverarbeitung bleibt lokal im Haus; Azure-Deployment via Compose vorbereitet.",
     rolle: "Eigenverantwortliche Konzeption und Full-Stack-Umsetzung: API- und Datenmodellierung in .NET 9, RAG-Pipeline-Integration sowie modulare Frontend-Entwicklung in React.",
-    tech: " C#, .NET 9, JavaScript,React, Recharts, Vite, SignalR, ASP.NET Core Web API, EF Core , VS Code, SQL Server 2022, ASP.NET Core Identity, JWT, 2FA , Redis, Semantic Kernel, Visual Studio, Ollama, Qdrant, Serilog, xUnit, Vitest, Postman, Git, GitHub, GitHub Actions, Docker Compose, Azure,",
+    tech: "C#, .NET 9, JavaScript, React, Vite, SignalR, ASP.NET Core Web API, EF Core, FluentValidation, MailKit, VS Code, SQL Server 2022, ASP.NET Core Identity, JWT, 2FA, Redis, Visual Studio, Ollama, Qdrant, Serilog, xUnit, Vitest, Postman, Git, GitHub, GitHub Actions, Docker Compose, Azure",
     status: "ongoing",
     github: "https://github.com/Goekss/Vista.CoreX",
     kategorie: "business-crm"

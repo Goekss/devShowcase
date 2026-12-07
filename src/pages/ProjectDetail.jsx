@@ -165,7 +165,29 @@ export default function ProjectDetail() {
             </div>
             <div className="detail-fact">
               <span className="detail-fact-label">Tech</span>
-              <span className="detail-fact-value"><TechStack tech={project.tech} /></span>
+              <span className="detail-fact-value detail-fact-tech">
+                <TechStack tech={project.tech} />
+                {project.labLink && (
+                  <a
+                    className="detail-demo"
+                    href={project.labLink.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span className="detail-demo-label">
+                      <span className="detail-demo-roll">
+                        <span className="detail-demo-line">Live &ndash; Demo</span>
+                        <span className="detail-demo-line" aria-hidden="true">
+                          Live &ndash; Demo
+                        </span>
+                      </span>
+                    </span>
+                    <span className="detail-demo-arrow">
+                      <ArrowIcon />
+                    </span>
+                  </a>
+                )}
+              </span>
             </div>
           </div>
         </div>
