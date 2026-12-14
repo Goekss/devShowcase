@@ -1,4 +1,4 @@
-﻿import { LuFlaskConical, LuChartLine, LuBrain, LuAppWindow } from 'react-icons/lu'
+﻿import { LuFlaskConical, LuChartLine, LuBrain, LuAppWindow, LuLanguages, LuScanQrCode, LuContainer } from 'react-icons/lu'
 
 const THE_SVG = 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons'
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
@@ -22,6 +22,11 @@ const ICON_SRC = {
   'Node.js': `${THE_SVG}/nodejs/default.svg`,
   'Express.js': `${THE_SVG}/express/default.svg`,
   'React.js': `${THE_SVG}/react/default.svg`,
+  Angular: `${THE_SVG}/angular/default.svg`,
+  'Three.js': `${THE_SVG}/threejs/default.svg`,
+  Playwright: `${THE_SVG}/playwright/default.svg`,
+  PWA: `${THE_SVG}/pwa/default.svg`,
+  PostgreSQL: `${THE_SVG}/postgresql/default.svg`,
   Ollama: `${THE_SVG}/ollama/default.svg`,
   Qdrand: `${THE_SVG}/qdrant/default.svg`,
   OpenRouter: `${THE_SVG}/openrouter/default.svg`,
@@ -74,6 +79,10 @@ const DEVICON_SRC = {
   'Node.js': `${DEVICON}/nodejs/nodejs-original.svg`,
   'Express.js': `${DEVICON}/express/express-original.svg`,
   'React.js': `${DEVICON}/react/react-original.svg`,
+  Angular: `${DEVICON}/angular/angular-original.svg`,
+  'Three.js': `${DEVICON}/threejs/threejs-original.svg`,
+  Playwright: `${DEVICON}/playwright/playwright-original.svg`,
+  PostgreSQL: `${DEVICON}/postgresql/postgresql-original.svg`,
   Vite: `${DEVICON}/vitejs/vitejs-original.svg`,
   Postman: `${DEVICON}/postman/postman-original.svg`,
   GitHub: `${DEVICON}/github/github-original.svg`,
@@ -99,6 +108,9 @@ const STROKE_ICONS = {
   semantickernel: LuBrain,
   winforms: LuAppWindow,
   windowsforms: LuAppWindow,
+  transloco: LuLanguages,
+  zxing: LuScanQrCode,
+  testcontainers: LuContainer,
 }
 
 // Sıra önemli: özel eşleşmeler genel olanlardan önce gelir.
@@ -124,6 +136,11 @@ const RULES = [
   [/^javascript|^js\b/i, 'JS'],
   [/html5/i, 'HTML5'],
   [/scss|sass/i, 'Sass'],
+  [/angular/i, 'Angular'],
+  [/three\.?js/i, 'Three.js'],
+  [/playwright/i, 'Playwright'],
+  [/pwa|service ?worker/i, 'PWA'],
+  [/postgres/i, 'PostgreSQL'],
   [/css3|vanilla css|\bcss\b/i, 'CSS'],
   [/tailwind/i, 'Tailwind CSS'],
   [/bootstrap/i, 'Bootstrap 5'],
@@ -159,7 +176,14 @@ const RULES = [
 const LIGHT_THEME_INVERT = new Set(['gRPC'])
 const isMono = (name, src) => LIGHT_THEME_INVERT.has(name) || /\/mono\.svg$|wordmark-light\.svg$/.test(src)
 
-const strokeIconFor = (token) => STROKE_ICONS[token.toLowerCase().replace(/[^a-z0-9]/g, '')] ?? null
+const strokeIconFor = (token) => {
+  const key = token.toLowerCase().replace(/[^a-z0-9]/g, '')
+  return (
+    STROKE_ICONS[key] ??
+    Object.entries(STROKE_ICONS).find(([name]) => key.includes(name))?.[1] ??
+    null
+  )
+}
 
 const iconFor = (token) => {
   const rule = RULES.find(([pattern]) => pattern.test(token))

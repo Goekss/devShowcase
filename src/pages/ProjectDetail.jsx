@@ -3,12 +3,17 @@ import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import Footer from '../components/Footer.jsx'
 import { ArrowIcon } from '../components/ArrowIcon.jsx'
-import { LuChevronLeft, LuChevronRight } from 'react-icons/lu'
+import { LuBarcode, LuBox, LuCheck, LuChevronLeft, LuChevronRight, LuLanguages, LuQrCode } from 'react-icons/lu'
 import useSlideUp from '../useSlideUp.js'
 import { LOESUNGEN, PROJECT_STATUS } from '../data.js'
 import CategoryTag from '../components/CategoryTag.jsx'
 import RichText from '../components/RichText.jsx'
 import TechStack from '../components/TechStack.jsx'
+
+const CODE_TYPES = {
+  barcode: { Icon: LuBarcode, label: 'Barcode', title: 'Klassische Barcodes (z. B. EAN, Code 128)' },
+  qr: { Icon: LuQrCode, label: 'QR-Code', title: 'QR-Code' },
+}
 
 function ExploreTicker() {
   const items = Array.from({ length: 6 })
@@ -108,6 +113,12 @@ export default function ProjectDetail() {
               </div>
             )}
           </div>
+          {project.codeTypen?.length > 0 && (
+            <span className="detail-hero-badge" title="3D-Ansicht in 60 FPS">
+              <LuBox className="detail-hero-badge-icon" aria-hidden="true" />
+              <span>3D · 60 FPS</span>
+            </span>
+          )}
           {hasGallery && (
             <div className="detail-hero-controls">
               <button
@@ -131,10 +142,52 @@ export default function ProjectDetail() {
         </div>
 
         <div className="detail-facts-row">
-          <p className="detail-intro"><RichText text={project.lead} /></p>
+          <div className="detail-intro-col">
+            <span className="detail-fact-label">Auf einen Blick</span>
+            <p className="detail-intro"><RichText text={project.lead} /></p>
+            {project.codeTypen?.length > 0 && (
+              <div
+                className="scan-scene"
+                role="img"
+                aria-label="Barcode und QR-Code per Smartphone scannen"
+              >
+                <div className="scan-phone">
+                  <div className="scan-screen">
+                    <span className="scan-camera-dot" aria-hidden="true" />
+                    <div className="scan-viewfinder">
+                      <div className="scan-target">
+                        {project.codeTypen.map((code, index) => {
+                          const meta = CODE_TYPES[code]
+                          if (!meta) return null
+                          const Icon = meta.Icon
+                          return (
+                            <Icon
+                              key={code}
+                              className={`scan-code-icon scan-code-icon--${index}`}
+                              title={meta.title}
+                              aria-label={meta.label}
+                            />
+                          )
+                        })}
+                      </div>
+                      <span className="scan-beam" aria-hidden="true" />
+                    </div>
+                    <span className="scan-ok" aria-hidden="true"><LuCheck /></span>
+                  </div>
+                </div>
+                <span
+                  className="scan-lang-note"
+                  title="Mehrsprachige Oberfläche – 6 Sprachen, inkl. Chinesisch"
+                >
+                  <LuLanguages className="scan-lang-note-icon" aria-hidden="true" />
+                  <span>inkl. Chinesisch</span>
+                </span>
+              </div>
+            )}
+          </div>
           <div className="detail-facts">
             <div className="detail-fact">
-              <span className="detail-fact-label">Rolle</span>
+              <span className="detail-fact-label">Rolle &amp; Beitrag</span>
               <span className="detail-fact-value"><RichText text={project.rolle} /></span>
             </div>
             <div className="detail-fact">
@@ -178,11 +231,15 @@ export default function ProjectDetail() {
 
         <div className="detail-sections">
           <div className="detail-section">
+            <h3 className="detail-section-title">Zielsetzung</h3>
+            <p className="detail-section-body"><RichText text={project.ziel} /></p>
+          </div>
+          <div className="detail-section">
             <h3 className="detail-section-title">Herausforderung</h3>
             <p className="detail-section-body"><RichText text={project.problem} /></p>
           </div>
           <div className="detail-section">
-            <h3 className="detail-section-title">Zielsetzung</h3>
+            <h3 className="detail-section-title">Architektur &amp; Lösung</h3>
             <p className="detail-section-body"><RichText text={project.ansatz} /></p>
           </div>
           <div className="detail-section">
@@ -190,6 +247,9 @@ export default function ProjectDetail() {
             <p className="detail-section-body"><RichText text={project.ergebnis} /></p>
           </div>
         </div>
+        {project.fussnote && (
+          <p className="detail-footnote"><RichText text={project.fussnote} /></p>
+        )}
         <div className="detail-bottom">
           <NavCard project={prev} dir="prev" />
           <NavCard project={next} dir="next" />

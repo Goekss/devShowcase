@@ -143,11 +143,12 @@ export const LOESUNGEN = [
       {src: "projekte/PlcHmi1.png", alt: "PLC-OptiFlow – Übersicht des Kessel-Dashboards" },
       {src: "projekte/PlcHmi2.png", alt: "PLC-OptiFlow – Trenddiagramm der Live-Temperatur" }
     ],
-    lead: "Modernes WPF-HMI für eine simulierte Kesselanlage &ndash; als Portfolio-Referenz gebaut. Klare Zustände, Grenzwerte, Alarme und ein nachvollziehbarer Temperaturtrend: wenige, aber vollständig funktionierende Funktionen statt vieler halbfertiger Features.",
-    problem: "Industrielle Bedienoberflächen (HMI) sind oft teuer und schwer testbar. Gefragt war eine saubere Referenz, die zeigt, wie ein WPF-Client per gRPC mit einem unabhängigen Backend kommuniziert &ndash; inklusive realistischem Prozessmodell (Kesselphysik) statt starrer Demo-Daten.",
+    lead: "Ein modernes WPF-HMI für eine simulierte Kesselanlage: klare Zustände, Grenzwerte, Alarme und ein nachvollziehbarer Temperaturtrend &ndash; als vollständig funktionierende Portfolio-Referenz gebaut.",
+    ziel: "Eine schlanke, vollständig funktionierende Referenz für industrielle HMI schaffen: ein WPF-Client, der per gRPC mit einem unabhängigen Backend kommuniziert und eine realistische Kesselphysik mit Grenzwerten, Alarmen und Notaus-Verriegelung in Echtzeit abbildet.",
+    problem: "Industrielle Bedienoberflächen (HMI) sind oft teuer und schwer testbar; viele Demos arbeiten zudem mit starren Demo-Daten statt einer realistischen Prozesslogik.",
     ansatz: "Klare Schichtentrennung: Der <code>MVVM</code>-WPF-Client (<code>OptiCHmiApp</code>) spricht ausschließlich über <code>IPlcService</code> mit dem Backend (<code>OptiCHmiApp.Backend</code>) &ndash; das Backend rechnet die Kesselphysik, der Client zeigt und steuert. Ohne laufendes Backend wechselt ein <code>FallbackPlcService</code> automatisch in den Simulationsmodus. Dazu feste Statusleiste, Alarmbanner, Prozessschema mit Flussanimation, Grenzwert-Kadran (80/90 °C), Notaus mit Verriegelung sowie Hell/Dunkel und fünf Sprachen (DE, EN, IT, FR, TR) zur Laufzeit.",
-    ergebnis: "Vollständig funktionierendes HMI mit Übersicht, Alarmen, Handbetrieb und Einstellungen. 10 xUnit-Tests sichern Physik (Heizen/Kühlen), 80/90 °C-Alarmschwellen, Notaus-Kette, Zielabschaltung und Navigation ab. TwinCAT-3.1-PLC (OOP), ADS-Anbindung und OPC-UA-Server sind implementiert; geplant sind SignalR + React und OxyPlot/LiveCharts2.",
-    rolle: "Eigenverantwortliche Konzeption und Full-Stack-Umsetzung: Architektur, gRPC-Schnittstelle, Kessel-Simulation, MVVM-UI (<code>OptiCHmiApp</code>) und Tests.",
+    ergebnis: "Vollständig funktionierendes HMI mit Übersicht, Alarmen, Handbetrieb und Einstellungen. 10 xUnit-Tests sichern Physik (Heizen/Kühlen), 80/90 °C-Alarmschwellen, Notaus-Kette, Zielabschaltung und Navigation ab. TwinCAT-3.1-PLC (OOP), ADS-Anbindung und OPC-UA-Server sind implementiert.",
+    rolle: "Ich habe die Architektur und die gRPC-Schnittstelle geplant und umgesetzt, die Kessel-Simulation inklusive Heiz-/Kühlphysik, Alarm- und Notaus-Kette programmiert, das MVVM-UI (<code>OptiCHmiApp</code>) gebaut und 10 xUnit-Tests geschrieben, die Physik, Schwellen und Navigation absichern.",
     tech: "C#, .NET 11, WPF, XAML, MVVM, .NET Core, xUnit,gRPC (HTTP/2), TwinCAT , ADS, OPC UA,Git, GitHub,  Visual Studio",
     status: "completed",
     github: "https://github.com/Goekss/PLC-OptiFlow",
@@ -165,11 +166,12 @@ export const LOESUNGEN = [
       { src: "projekte/GoAI1.png", alt: "GoAI ChatLab – Chat-Oberfläche" },
       { src: "projekte/GoAI3.png", alt: "GoAI ChatLab – Datei-Upload und Antwortansicht" }
     ],
-    lead: "Multimodale KI-Plattform mit clientseitiger Dokumenten- und Bildanalyse (PDF, Office, Vision) &ndash; 100% kostenfrei, ohne Paywalls und ohne monatliche Abogebühren.",
-    problem: "Kommerzielle KI-Tools binden Nutzer an teure Monatsabos (20$+), während frei zugängliche Top-Modelle oft an komplizierten Oberflächen scheitern. Zudem riskieren typische Gratis-Web-Demos API-Key-Leaks im Browser oder Serverüberlastungen bei großen Datei-Uploads.",
+    lead: "Multimodale KI-Plattform mit clientseitiger Dokumenten- und Bildanalyse (PDF, Office, Vision) &ndash; kostenlos nutzbar, ohne Abo und ohne Paywalls.",
+    ziel: "Leistungsfähige multimodale KI einfach und kostenlos zugänglich machen &ndash; bei sicherer Verwaltung der API-Keys und geringer Serverlast.",
+    problem: "Kommerzielle KI-Tools binden Nutzer an teure Monatsabos (20$+), während frei zugängliche Top-Modelle oft an komplizierten Oberflächen scheitern. Gratis-Web-Demos riskieren zudem API-Key-Leaks im Browser oder Serverüberlastungen bei großen Datei-Uploads.",
     ansatz: "Freier KI-Zugang ohne Abo: Intelligente Bündelung leistungsfähiger <code>OpenRouter</code>-Modelle (Llama, Qwen, StepFun) in einer einheitlichen Oberfläche. Client-side Parsing (<code>PDF, Word, Excel, Vision</code>) hält das Backend schlank und eliminiert Serverkosten; der <code>Express-Proxy</code> schützt sensible API-Keys.",
-    ergebnis: "Frei zugängliche, multimodale Open-Source-Lösung für jedermann: Keine Paywalls, keine Abos &ndash; das Geld bleibt im Geldbeutel! Minimaler Server-Footprint und automatisiert per CI/CD auf <code>GitHub Pages</code> bereitgestellt.",
-    rolle: "Vollständig eigenes Konzept und eigenverantwortliche Full-Stack-Entwicklung von Grund auf: <code>React 19</code> Frontend (Glassmorphism), zustandsloser <code>Express-Proxy</code>, clientseitige Parsing-Pipeline und CI/CD-Deployment.",
+    ergebnis: "Frei zugängliche, multimodale Open-Source-Lösung für jedermann: keine Paywalls, keine Abos. Minimaler Server-Footprint und automatisiert per CI/CD auf <code>GitHub Pages</code> bereitgestellt.",
+    rolle: "Ich habe das Konzept eigenständig entwickelt und von Grund auf umgesetzt: das <code>React 19</code>-Frontend (Glassmorphism), die clientseitige Parsing-Pipeline für PDF, Office und Vision, den zustandslosen <code>Express-Proxy</code> zum Schutz der API-Keys sowie das CI/CD-Deployment auf <code>GitHub Pages</code>.",
     tech: "React ,JavaScript, TypeScript (TSX), HTML5, Vanilla CSS3, Node.js, Express.js, VS Code, OpenRouter AI API, Docker,Git, GitHub, GitHub Actions,  Vercel",
     status: "completed",
     github: "https://github.com/Goekss/GoAI-ChatLab",
@@ -187,11 +189,12 @@ export const LOESUNGEN = [
       { src: "projekte/CoreXDark.png", alt: "Vista.CoreX – Dashboard im Dark Mode" },
       { src: "projekte/CoreXLight.png", alt: "Vista.CoreX – Dashboard im Light Mode" }
     ],
-    lead: "Modulare B2B-SaaS-Lösung für KMU mit entkoppeltem C#/.NET 9 Backend und React-Frontend. Ergänzt durch einen lokalen RAG-Assistenten, um Datenverarbeitung ohne Drittanbieter-Cloud im eigenen Netzwerk zu halten &mdash; <strong>GENEHMIGEN SIE &ndash; ViKa automatisiert für Sie Kanban, Berichte, E-Mail-Versand (SMS über austauschbaren Adapter), Erinnerungen und Termine.<vika-flow /></strong>",
-    problem: "KMU stehen vor dem Dilemma, KI-Funktionen auf internen Dokumenten nutzen zu wollen, während sensible Geschäftsdaten aus Datenschutz- und Compliance-Gründen nicht an externe Cloud-APIs abfließen dürfen.",
+    lead: "Modulare B2B-SaaS-Lösung für KMU mit entkoppeltem C#/.NET 9 Backend, React-Frontend und lokalem RAG-Assistenten &ndash; die Datenverarbeitung bleibt im eigenen Netzwerk. <strong>GENEHMIGEN SIE &ndash; ViKa automatisiert für Sie Kanban, Berichte, E-Mail-Versand (SMS über austauschbaren Adapter), Erinnerungen und Termine.<vika-flow /></strong>",
+    ziel: "KI-Unterstützung mit voller Datenhoheit im eigenen Netzwerk ermöglichen &ndash; lokal, DSGVO-konform und mandantensicher, ohne Abhängigkeit von Drittanbieter-Clouds.",
+    problem: "KMU möchten KI auf internen Dokumenten nutzen, dürfen sensible Geschäftsdaten aus Datenschutz- und Compliance-Gründen aber nicht an externe Cloud-APIs abfließen lassen &ndash; ein Dilemma zwischen Nutzen und Datenschutz.",
     ansatz: "Privacy-by-Design: Lokale Inferenz über <code>Ollama</code> und <code>Qdrant</code>, orchestriert via <code>Semantic Kernel</code>. Das Backend erzwingt strikte Mandantentrennung direkt über globale EF Core Query Filter, ergänzt durch Eigentumsprüfungen bei Schreibzugriffen (<code>403</code>). Entkoppelte React-SPA mit SignalR-WebSockets für Echtzeit-Interaktion. Der KI-Assistent arbeitet mit freigabepflichtigen Agent-Aktionen (Human-in-the-Loop), damit E-Mails, Termine oder Boards nie unkontrolliert ausgeführt werden.",
     ergebnis: "Funktionsfähige SaaS-Basis mit 10+ Fachmodulen (Kunden, Filialen, Ansprechpartner, Projekte, Tickets, Chat, Berichte, Dashboard; Abrechnung: Backend vollständig, Oberfläche bei Bedarf erweiterbar). Sicherheitsmechanismen sind durch 98 automatisierte xUnit-Tests abgesichert, darunter gezielte Isolations- und Eigentümertests. ViKa-Agent für Kanban, Berichte, E-Mail-Versand (SMS über austauschbaren Adapter), Erinnerungen und Termine inkl. Freigabeworkflow und Hintergrund-Worker; Modellwechsel ohne Code über Konfiguration (<code>Vika__Model</code>). Vollständig per Docker Compose reproduzierbar &ndash; die Datenverarbeitung bleibt lokal im Haus; Azure-Deployment via Compose vorbereitet und bei Bedarf aktivierbar.",
-    rolle: "Eigenverantwortliche Konzeption und Full-Stack-Umsetzung: API- und Datenmodellierung in .NET 9, RAG-Pipeline-Integration sowie modulare Frontend-Entwicklung in React.",
+    rolle: "Ich habe das Datenmodell und die API in .NET 9 geplant und umgesetzt, die strikte Mandantentrennung über globale EF-Core-Query-Filter erzwungen, die lokale RAG-Pipeline (<code>Ollama</code> + <code>Qdrant</code> + <code>Semantic Kernel</code>) inkl. Human-in-the-Loop-Freigabeworkflow integriert, die React-SPA mit SignalR gebaut und die Sicherheitsmechanismen mit 98 xUnit-Tests abgesichert.",
     tech: "C#, .NET 9, JavaScript, React, Vite, SignalR, ASP.NET Core Web API, EF Core, FluentValidation, MailKit, VS Code, SQL Server 2022, ASP.NET Core Identity, JWT, 2FA, Redis, Visual Studio, Ollama, Qdrant, Serilog, xUnit, Vitest, Postman, Git, GitHub, GitHub Actions, Docker Compose, Azure",
     status: "completed",
     github: "https://github.com/Goekss/Vista.CoreX",
@@ -207,35 +210,43 @@ export const LOESUNGEN = [
       { src: "projekte/portfolio1.png", alt: "Portfolio Website – Startseite" },
       { src: "projekte/portfolio2.png", alt: "Portfolio Website – Projektübersicht" }
     ],
-    lead: "Meine persönliche Web-Plattform &ndash; vollständig von Grund auf eigenständig entwickelt, um Softwareprojekte, Weiterbildungen und Arbeitszeugnisse interaktiv an einem zentralen Ort zu präsentieren.",
-    problem: "Klassische, statische Lebensläufe können die tatsächlichen Fähigkeiten, den Qualitätsanspruch und die technische Tiefe eines Entwicklers oft nur unzureichend vermitteln. Es fehlte ein moderner Online-Raum, um Live-Projekte, Code-Ästhetik und Nachweise transparent erlebbar zu machen.",
+    lead: "Meine persönliche Web-Plattform &ndash; von Grund auf eigenständig entwickelt, um Projekte, Weiterbildungen und Arbeitszeugnisse interaktiv an einem zentralen Ort zu präsentieren.",
+    ziel: "Einen modernen, interaktiven Online-Hub schaffen, in dem Fähigkeiten, Live-Projekte und Nachweise zentral und erlebbar präsentiert werden.",
+    problem: "Klassische, statische Lebensläufe vermitteln die tatsächlichen Fähigkeiten, den Qualitätsanspruch und die technische Tiefe eines Entwicklers nur unzureichend; es fehlte ein moderner Online-Raum für Live-Projekte und Nachweise.",
     ansatz: "Vollständige Eigenentwicklung ohne Framework-Abhängigkeiten: Dynamisches <code>contentMap</code>- und <code>Overlay-Routing</code> ohne Seiten-Reloads, flüssige <code>Parallax</code>- und <code>Mauszeiger-Glow</code>-Tiefeneffekte sowie direkte <code>iframe</code>-PDF-Vorschau für Zeugnisse und Zertifikate. Strikte <code>DSGVO</code>-Konformität.",
-    ergebnis: "Ein dynamischer, visuell ansprechender persönlicher Hub mit flüssigen Parallax-Effekten &ndash; genau das Ergebnis, das ich von Anfang an als Ziel vor Augen hatte. Blitzschnelle Ladezeiten, null Wartungsaufwand und stabil auf <code>GitHub Pages</code> gehostet.",
-    rolle: "Vollständig eigene Vision, UI/UX-Konzeption und eigenverantwortliche Entwicklung von Grund auf: Semantische HTML5-Struktur, modulares CSS3-Design-System und ereignisgesteuerte JavaScript-Architektur.",
+    ergebnis: "Ein dynamischer, visuell ansprechender persönlicher Hub mit flüssigen Parallax-Effekten, blitzschnellen Ladezeiten und null Wartungsaufwand &ndash; stabil auf <code>GitHub Pages</code> gehostet.",
+    rolle: "Ich habe die Vision und das UI/UX-Konzept entworfen und die Plattform von Grund auf entwickelt: semantische HTML5-Struktur, modulares CSS3-Design-System, ereignisgesteuerte JavaScript-Architektur mit Overlay-Routing, Parallax- und Mauszeiger-Glow-Effekten sowie iframe-PDF-Vorschau.",
     tech: "HTML5, CSS3, JavaScript (Vanilla), Google Analytics (DSGVO), GitHub Pages",
     status: "completed",
     github: "https://github.com/Goekss/Web-Portfolio",
     kategorie: "web"
   },
-  /*{
+  {
     //4
-    id: "crmapp-nova",
-    title: "CRMApp-Nova",
-    subtitle: "React SPA · REST-API-Entkopplung · Kanban & JWT",
-    images: [
-      //{ src: "projekte/vistaperson.png", alt: "VISTA – Personenverwaltung im React-Frontend" },
-      { src: "projekte/vistakanban.png", alt: "VISTA – Kanban-Board Ansicht" }
-    ],
-    lead: "Moderne React-SPA zur Entkopplung und Modernisierung des bestehenden ASP.NET-Backends (CrmAPP) &ndash; dynamische Datenverarbeitung über REST-Endpunkte und Kanban-Board.",
-    problem: "Klassisch serverseitig gerenderte MVC-Anwendungen bieten keine zeitgemäße, flüssige Single-Page-Experience. Die Herausforderung: Das bewährte Backend und die Datenlogik unverändert beizubehalten, während ein völlig entkoppeltes, reaktionsschnelles Frontend aufgesetzt wird.",
-    ansatz: "Decoupled Architecture: <code>React</code> mit <code>React Router</code> für clientseitiges Routing und <code>JWT</code>-Auth direkt gegen die eigene <code>ASP.NET Web API</code>. Vollständiges Personen-CRUD, gezieltes State-Management via Drag-&-Drop-<code>Kanban-Board</code> sowie Anbindung externer Schnittstellen wie <code>OpenWeatherMap</code>.",
-    ergebnis: "Stabile, hochperformante SPA, die beweist, wie ein bestehendes Enterprise-Backend ohne Refactoring mit einem modernen Frontend kombiniert werden kann. Modulare Komponentenstruktur, sofort einsatzbereit für Präsentationen.",
-    rolle: "Vollständig eigenes Frontend-Konzept und eigenständige Umsetzung: UI/UX-Design, komponentenbasierte React-Architektur, REST-API-Integration und State-Management.",
-    tech: "React.js (Create React App), ASP.NET Web API (REST), Entity Framework, MSSQL, Bootstrap / TailwindCSS, OpenWeatherMap API",
-    status: "ongoing",
-    github: "https://github.com/Goekss/CrmAppNova",
-    kategorie: "business-crm"
-  },*/
+    id: "Lager Kompass",
+  title: "Lager Kompass",
+  subtitle: "Angular-PWA · .NET 10 REST-API · Modulmonolith & SignalR",
+  images: [
+    {
+      src: "projekte/LagerKompass.jpeg",alt: "LagerKompass – Bestandsübersicht im Angular-Frontend"
+      //src: "projekte/LagerKompass-2.jpeg",alt: "LagerKompass – Barcode-/QR-Scanner mit Live-Mindestbestandswarnung"
+      
+    },
+    
+  ],
+  lead: "LagerKompass macht den Wareneingang nachvollziehbar: Modulare Lagerverwaltung als Angular-PWA mit .NET-10-Backend – Barcode-/QR-Erfassung, lückenlose Bewegungsbuchung und Live-Warnung bei Mindestbestand, über REST und SignalR entkoppelt.",
+  codeTypen: ["qr", "barcode"],
+  ziel: "Den Wareneingang zettelbasiert ersetzen: Jede Warenbewegung soll sofort per Kamera-Scan statt Tastatur erfasst werden, Bestände können technisch nie negativ werden und Engpässe sind in Echtzeit sichtbar. Die Vision ist die durchgängige Kette vom Wareneingang bis zur automatisch abgeglichenen E-Rechnung (XRechnung), die Abweichungen zwischen Bestellung, Lieferung und Rechnung sofort aufzeigt.",
+  problem: "Bestandsführung im Lager steckt oft in Papierlisten oder starren Formularen: Es fehlt Echtzeit-Transparenz, wenn der Mindestbestand unterschritten wird, und eine verlässliche Kontrolle bei parallelen Zugriffen – auf Handy oder Tablet kaum bedienbar.",
+  ansatz: "Modulmonolith nach Clean Architecture: <code>.NET 10</code> mit je Modul getrennten Schichten (<code>Domain → Application → Infrastructure → Api</code>), <code>EF Core</code> und <code>PostgreSQL</code> mit eigenem Schema pro Modul. Bewegungen sind append-only, Bestände werden per bedingtem <code>UPDATE</code> in derselben Transaktion fortgeschrieben, Idempotenzschlüssel verhindern Doppelbuchungen. Sicherheit über <code>ASP.NET Identity</code>, kurzlebige <code>JWT</code>, HttpOnly-Refresh-Cookie, CSRF-Schutz und rollenbasierte Autorisierung. Das Frontend ist eine <code>Angular</code>-PWA mit <code>TypeScript strict</code>, <code>Angular Material</code>, <code>Transloco</code> (6 Sprachen, inkl. Chinesisch) und <code>SignalR</code>-Anbindung an den <code>stockAlert</code>-Hub. Gescannt wird direkt im Browser mit der Open-Source-Bibliothek <code>ZXing</code>: sie liest sowohl klassische Barcodes (z. B. EAN, Code 128) als auch QR-Codes – ohne Zusatzgerät, nur mit der Handy- oder Laptop-Kamera.",
+  ergebnis: "Version 1 ist vollständig: Bestandsliste und Bewegungsjournal mit Pagination, Zugang/Abgang/Umlagerung als Formulare, Barcode-/QR-Scan mit manueller Alternative, Live-Mindestbestandswarnung, Offline-Shell per Service Worker sowie Docker Compose für API und Datenbank. Abgesichert durch 61 xUnit-Tests (inkl. Testcontainers und Parallelitäts-Test), 23 Vitest-Komponententests, einen Playwright-E2E-Test gegen die echte API und CI-Gates für Linting, Formatierung, i18n und Schichtgrenzen.",
+  rolle: "Ich habe die Architekturentscheidungen (ADR) getroffen und das System eigenständig konzipiert und umgesetzt: Domänenregeln und Transaktionslogik, Auth- und Security-Konzept, Angular-Architektur mit Ports/Adaptern sowie UI/UX, Teststrategie (61 xUnit-, 23 Vitest- und Playwright-E2E-Tests) und CI-Pipeline.",
+  fussnote: "Hinweis: Der Angular-Teil dieses Projekts wurde vollständig mit DeepSeek - Fable 5 entworfen.",
+  tech: ".NET 10 (ASP.NET Core Web API), EF Core, PostgreSQL, SignalR, ASP.NET Identity / JWT, Angular 22, TypeScript, Angular Material / SCSS, Transloco, ZXing (Open-Source-Barcode-/QR-Scanner im Browser), PWA / Service Worker, Three.js, xUnit, Testcontainers, Vitest, Playwright, Docker Compose, GitHub Actions",
+  status: "ongoing",
+  github: "https://github.com/Goekss/LagerKompass",
+  kategorie: "business-logistics"
+  },
   {
     //5
     id: "crm-anwendung",
@@ -246,10 +257,11 @@ export const LOESUNGEN = [
       { src: "projekte/crmpanel.png", alt: "CRM-Anwendung – Admin-Dashboard" }
     ],
     lead: "Zentrale Inhouse-Management-Plattform (Single Source of Truth) zur Konsolidierung verteilter Unternehmensdaten &ndash; konzipiert und entwickelt als offizielles IHK-Abschlussprojekt.",
-    problem: "Isolierte Datensilos (Excel-Tabellen, E-Mail-Notizen) führten zu Ineffizienzen, Kommunikationsverlusten und Datenschutzrisiken. Gefragt war eine maßgeschneiderte Inhouse-Lösung mit rollenbasierter Zugriffskontrolle &ndash; unabhängig von teuren SaaS-Enterprise-Lizenzen.",
+    ziel: "Eine maßgeschneiderte Inhouse-Plattform als Single Source of Truth schaffen, die verteilte Unternehmensdaten zentral bündelt und rollenbasierte Zugriffskontrolle mit geprüfter Sicherheit bietet.",
+    problem: "Isolierte Datensilos (Excel-Tabellen, E-Mail-Notizen) führten zu Ineffizienzen, Kommunikationsverlusten und Datenschutzrisiken; teure SaaS-Enterprise-Lizenzen waren keine Alternative.",
     ansatz: "Hybride Architektur: <code>ASP.NET MVC 5</code> mit <code>Entity Framework 6 (Code-First)</code> und integrierter <code>RESTful Web API</code> für moderne Clients (z.&nbsp;B. React). Praxisnahes Sicherheitskonzept: <code>2FA via MailKit</code>, automatischer <code>Brute-Force Lockout</code> nach 3 Fehlversuchen und <code>RBAC</code>. Interaktives Dashboard via <code>ApexCharts</code> und automatisierter Excel-Export via <code>ClosedXML</code>.",
-    ergebnis: "Erfolgreich abgenommenes, audit-sicheres Enterprise-System mit 4+ Kernmodulen. Kosteneffiziente In-House-Lösung: <code>ca. 18% Ersparnis</code> bei Lizenz- und Dienstleisterkosten. Bildet zugleich die solide API-Basis für das spätere React-Frontend (Vista).",
-    rolle: "Vollständig eigenverantwortliche Konzeption und Umsetzung aller Schichten von Grund auf: Relationales Datenbankdesign, Backend- und API-Architektur, Sicherheitsinfrastruktur sowie Benutzeroberfläche.",
+    ergebnis: "Erfolgreich abgenommenes, audit-sicheres Enterprise-System mit 4+ Kernmodulen. Kosteneffiziente In-House-Lösung: <code>ca. 18% Ersparnis</code> bei Lizenz- und Dienstleisterkosten.",
+    rolle: "Ich habe das relationale Datenbankdesign entworfen und Backend, API-Architektur, Sicherheitsinfrastruktur (2FA via MailKit, Brute-Force-Lockout, RBAC) sowie die Benutzeroberfläche eigenständig geplant und umgesetzt; Dashboard und Excel-Export stammen ebenfalls von mir.",
     tech: ".NET Framework 4.7.2, C#,Entity Framework 6.5.1, ASP.NET MVC, SQL Server (T-SQL), Razor Views, JavaScript (ES6+),jQuery, Bootstrap 5.2.3, SCSS, , Chart.js, Highcharts, MailKit, 2FA, Git, GitHub, Visual Studio 2022",
     status: "completed",
     github: "https://github.com/Goekss/CrmAPP",
@@ -266,10 +278,11 @@ export const LOESUNGEN = [
       //{ src: "projekte/klinik3.png", alt: "Klinik Raum Stuttgart – Detailansicht" }
     ],
     lead: "Kompakte Desktop-Praxissoftware zur Digitalisierung des medizinischen Alltags &ndash; mit 3 rollenbasierten Arbeitsbereichen (Patient, Arzt, Sekretariat) und relationalem MS SQL Server.",
-    problem: "Manuelle Terminvergabe und unstrukturierte Patientenakten führten zu Terminüberschneidungen und hohem Abstimmungsaufwand. Gefragt war eine fehlertolerante Desktop-Lösung, die die spezifischen Anforderungen von Patienten, Ärzten und Praxispersonal in einer Anwendung bündelt.",
+    ziel: "Den medizinischen Praxisalltag digitalisieren: eine fehlertolerante Desktop-Lösung, die die Anforderungen von Patienten, Ärzten und Sekretariat in einer Anwendung bündelt.",
+    problem: "Manuelle Terminvergabe und unstrukturierte Patientenakten führten zu Terminüberschneidungen und hohem Abstimmungsaufwand zwischen Patienten, Ärzten und Praxispersonal.",
     ansatz: "Rollenbasierte Desktop-Architektur mit <code>C# Windows Forms</code>: Drei spezialisierte Module für <code>Patienten</code> (Terminbuchung & Beschwerden), <code>Ärzte</code> (Tagesplan & Anamnese) und <code>Sekretariat</code> (Slot-Generierung, Abteilungs-CRUD & Rundschreiben). Direkte, transaktionssichere Datenanbindung mit parametrisierten Abfragen an den <code>Microsoft SQL Server</code>.",
-    ergebnis: "Ausgereifte Desktop-Praxissoftware, mit der <code>Arztpraxen und Kliniken</code> ihren gesamten Ablauf &ndash; von der Patientenaufnahme über die Terminvergabe bis zur Behandlungsübersicht (Arzt, Patient, Sekretariat) &ndash; reibungslos organisieren können. Bildete zugleich das fundierte Fundament für relationales Datenbankdesign und C#-Architektur.",
-    rolle: "Vollständig eigenständige Konzeption und Desktop-Entwicklung aller Schichten von Grund auf: Windows-Forms-UI-Design, relationale Datenzugriffsschicht und SQL-Server-Datenbankdesign.",
+    ergebnis: "Ausgereifte Desktop-Praxissoftware, mit der <code>Arztpraxen und Kliniken</code> ihren gesamten Ablauf &ndash; von der Patientenaufnahme über die Terminvergabe bis zur Behandlungsübersicht (Arzt, Patient, Sekretariat) &ndash; reibungslos organisieren können.",
+    rolle: "Ich habe die drei rollenbasierten Module (Patient, Arzt, Sekretariat) geplant und in Windows Forms entwickelt, das relationale Datenmodell für den MS SQL Server entworfen und die transaktionssichere Datenzugriffsschicht mit parametrisierten Abfragen umgesetzt.",
     tech: "C#, Windows Forms, .NET Framework 4.7.2, SQL Server, ADO.NET (System.Data.SqlClient), Git, GitHub,Visual Studio 2022, MSBuild",
     status: "completed",
     github: "https://github.com/Goekss/Klinikum_Stuttgart",
@@ -285,10 +298,11 @@ export const LOESUNGEN = [
       { src: "projekte/perpage2.png", alt: "Photo Blog – Responsive Mobilansicht" }
     ],
     lead: "Responsives Fotoblog-Interface mit Fokus auf purem CSS-Layout-Handwerk &ndash; vollständig ohne Frameworks oder JavaScript-Abhängigkeiten realisiert.",
-    problem: "Viele moderne Frontends greifen selbst für elementare Layouts reflexartig zu schwergewichtigen UI-Frameworks. Ziel war es, ein pixelgenaues, visuell ansprechendes Galerie-Layout ausschließlich mit nativen CSS-Mechanismen zu konstruieren.",
+    ziel: "Ein pixelgenaues, visuell ansprechendes Galerie-Layout ausschließlich mit nativen CSS-Mechanismen konstruieren &ndash; ohne UI-Frameworks oder JavaScript-Abhängigkeiten.",
+    problem: "Viele moderne Frontends greifen selbst für elementare Layouts reflexartig zu schwergewichtigen UI-Frameworks.",
     ansatz: "Konsequenter <code>Mobile-First</code>-Ansatz mit fluiden <code>CSS Grid</code>- und <code>Flexbox</code>-Systemen. Eigene Breakpoint-Hierarchie, typografische Skalierung und Bildoptimierung ohne Zuhilfenahme externer CSS-Bibliotheken.",
-    ergebnis: "Pixel-stabiles, barrierefreies und extrem performantes Layout von <code>320px bis 4K</code>. Diente als fundierte handwerkliche Basis für alle späteren Frontends (wie Vista.CoreX und GoAI).",
-    rolle: "Vollständig eigenes Layoutkonzept, visuelle Bildkomposition und eigenständige Umsetzung mit semantischem <code>HTML5</code> und modernem <code>CSS3</code>.",
+    ergebnis: "Pixel-stabiles, barrierefreies und extrem performantes Layout von <code>320px bis 4K</code>.",
+    rolle: "Ich habe das Layoutkonzept entworfen, die Bildkomposition gestaltet und das Interface mit semantischem <code>HTML5</code>, CSS Grid/Flexbox, eigener Breakpoint-Hierarchie und typografischer Skalierung eigenständig umgesetzt.",
     tech: "HTML5, CSS3 (Grid & Flexbox, ohne Framework)",
     status: "completed",
     github: "#",
@@ -301,6 +315,7 @@ export const CATEGORIES = {
   'hmi-industrie': { label: 'HMI & Industrie' },
   web: { label: 'Web' },
   'business-crm': { label: 'Business CRM' },
+  'business-logistics': { label: 'Business Logistics' },
   desktop: { label: 'Desktop' },
 }
 

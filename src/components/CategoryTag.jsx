@@ -1,5 +1,5 @@
 import { CATEGORIES } from '../data.js'
-import { GiFactory } from 'react-icons/gi'
+import { GiCardboardBox, GiFactory } from 'react-icons/gi'
 import { IoIosDesktop } from 'react-icons/io'
 import { IoEarthOutline } from 'react-icons/io5'
 
@@ -37,6 +37,7 @@ const CATEGORY_ICONS = {
   'hmi-industrie': [GiFactory, IoIosDesktop],
   web: [IoEarthOutline],
   'business-crm': [CrmIcon],
+  'business-logistics': [GiCardboardBox],
   desktop: [IoIosDesktop],
 }
 
