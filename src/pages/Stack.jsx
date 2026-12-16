@@ -69,7 +69,10 @@ const GROUPS = [
     title: 'Datenbank & Caching',
     items: [
       { name: 'SQL Server', src: LOGO_SRC.MSSQL },
+      { name: 'PSQL', src: LOGO_SRC.PostgreSQL },
+      
       { name: 'MySQL', src: LOGO_SRC.MySQL },
+      
       { name: 'EF Core', src: LOGO_SRC.EFCore },
       'Redis',
       { name: 'Qdrant', src: LOGO_SRC.Qdrant },
@@ -321,7 +324,7 @@ export default function Stack() {
         </h1>
         <div className="page-body">
           <p className="stack-note">
-            Meine Backend-Projekte entstehen mit .NET und C#, die Frontends in React.
+          Mein Schwerpunkt liegt im Backend: .NET, C#, Microsoft SQL Server und EF Core. Frontends baue ich mit React und TypeScript.
           </p>
           <div className="stack-grid">{blocks}</div>
         </div>

@@ -24,6 +24,7 @@ export const LOGOS = [
   { name: 'Blazor', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/blazor/default.svg' },
   { name: 'MSSQL', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-sql-server/default.svg' },
   { name: 'MySQL', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/mysql/wordmark-light.svg' },
+  { name: 'PostgreSQL', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/postgresql/default.svg' },
   { name: 'Redis', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/redis/default.svg' },
   { name: 'JWT', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jwt/default.svg' },
 
