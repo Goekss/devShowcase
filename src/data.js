@@ -36,6 +36,7 @@ export const LOGOS = [
   { name: 'JS', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/javascript/default.svg' },
   { name: 'TS', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/typescript/default.svg' },
   { name: 'Node.js', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/nodejs/default.svg' },
+  { name: 'Three.js', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/threejs/default.svg', tone: 'black' },
   { name: 'Express.js', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/express/default.svg', tone: 'black' },
   { name: 'React.js', src:'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react/default.svg'},
   { name: 'Angular', src: 'https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/angular/default.svg' },
@@ -196,7 +197,7 @@ export const LOESUNGEN = [
     ansatz: "Privacy-by-Design: Lokale Inferenz über <code>Ollama</code> und <code>Qdrant</code>, orchestriert via <code>Semantic Kernel</code>. Das Backend erzwingt strikte Mandantentrennung direkt über globale EF Core Query Filter, ergänzt durch Eigentumsprüfungen bei Schreibzugriffen (<code>403</code>). Entkoppelte React-SPA mit SignalR-WebSockets für Echtzeit-Interaktion. Der KI-Assistent arbeitet mit freigabepflichtigen Agent-Aktionen (Human-in-the-Loop), damit E-Mails, Termine oder Boards nie unkontrolliert ausgeführt werden.",
     ergebnis: "Funktionsfähige SaaS-Basis mit 10+ Fachmodulen (Kunden, Filialen, Ansprechpartner, Projekte, Tickets, Chat, Berichte, Dashboard; Abrechnung: Backend vollständig, Oberfläche bei Bedarf erweiterbar). Sicherheitsmechanismen sind durch 98 automatisierte xUnit-Tests abgesichert, darunter gezielte Isolations- und Eigentümertests. ViKa-Agent für Kanban, Berichte, E-Mail-Versand (SMS über austauschbaren Adapter), Erinnerungen und Termine inkl. Freigabeworkflow und Hintergrund-Worker; Modellwechsel ohne Code über Konfiguration (<code>Vika__Model</code>). Vollständig per Docker Compose reproduzierbar &ndash; die Datenverarbeitung bleibt lokal im Haus; Azure-Deployment via Compose vorbereitet und bei Bedarf aktivierbar.",
     rolle: "Ich habe das Datenmodell und die API in .NET 9 geplant und umgesetzt, die strikte Mandantentrennung über globale EF-Core-Query-Filter erzwungen, die lokale RAG-Pipeline (<code>Ollama</code> + <code>Qdrant</code> + <code>Semantic Kernel</code>) inkl. Human-in-the-Loop-Freigabeworkflow integriert, die React-SPA mit SignalR gebaut und die Sicherheitsmechanismen mit 98 xUnit-Tests abgesichert.",
-    tech: "C#, .NET 9, JavaScript, React, Vite, SignalR, ASP.NET Core Web API, EF Core, FluentValidation, MailKit, VS Code, SQL Server 2022, ASP.NET Core Identity, JWT, 2FA, Redis, Visual Studio, Ollama, Qdrant, Serilog, xUnit, Vitest, Postman, Git, GitHub, GitHub Actions, Docker Compose, Azure",
+    tech: "C#, .NET 9, JavaScript, React, Vite, SignalR, ASP.NET Core Web API, EF Core, SQL Server 2022, ASP.NET Core Identity, JWT, Redis, Ollama, Qdrant, xUnit, Vitest, Postman, Git, GitHub, GitHub Actions, Docker Compose, Azure, VS Code, Visual Studio, MailKit, 2FA, Serilog, FluentValidation",
     status: "completed",
     github: "https://github.com/Goekss/Vista.CoreX",
     kategorie: "business-crm"

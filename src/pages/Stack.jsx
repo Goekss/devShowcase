@@ -58,11 +58,13 @@ const GROUPS = [
       { name: 'TypeScript', src: LOGO_SRC.TS },
       'React.js',
       'Vite',
+      
       'HTML5',
       'CSS',
       'Tailwind CSS',
       'Bootstrap 5',
       'Blazor',
+      'Three.js',
     ],
   },
   {
