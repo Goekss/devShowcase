@@ -20,6 +20,7 @@ function buildTree() {
       })),
     },
     { label: 'Kompetenzen', path: '/stack', to: '/stack' },
+    { label: 'Lebenslauf', path: '/resume', to: '/resume' },
     { label: 'Kontakt', path: '/contact', to: '/contact' },
     { label: 'Sitemap', path: '/sitemap', to: '/sitemap' },
     {

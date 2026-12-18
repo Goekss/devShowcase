@@ -7,6 +7,7 @@ import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Portfolio from './pages/Portfolio.jsx'
 import Stack from './pages/Stack.jsx'
+import Resume from './pages/Resume.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
 import Contact from './pages/Contact.jsx'
 import Sitemap from './pages/Sitemap.jsx'
@@ -237,6 +238,7 @@ export default function App() {
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/portfolio/:slug" element={<ProjectDetail />} />
         <Route path="/stack" element={<Stack />} />
+        <Route path="/resume" element={<Resume />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/sitemap" element={<Sitemap />} />
         <Route path="*" element={<Home />} />

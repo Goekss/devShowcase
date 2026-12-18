@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import GuitarIcon from './GuitarIcon.jsx'
 import { ArrowIcon } from './ArrowIcon.jsx'
-import { NAV_ITEMS, NAV_LABELS, LOGOS, RESUME_URL } from '../data.js'
+import { NAV_ITEMS, NAV_LABELS, LOGOS } from '../data.js'
 
 
 
@@ -106,15 +106,15 @@ export default function Hero() {
             <LogoMarquee />
             <CardTitle label={NAV_LABELS.Stack} />
           </Link>
-          <a
+          <Link
             className="card card-resume"
-            href={RESUME_URL}
+            to="/resume"
             onMouseEnter={() => setHovered('Resume')}
             onMouseLeave={() => setHovered(null)}
           >
             <span className="card-bg" />
             <CardTitle label={NAV_LABELS.Resume} />
-          </a>
+          </Link>
         </div>
       </div>
     </div>
