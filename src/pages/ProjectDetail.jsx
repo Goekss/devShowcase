@@ -3,12 +3,14 @@ import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import Footer from '../components/Footer.jsx'
 import { ArrowIcon } from '../components/ArrowIcon.jsx'
-import { LuBarcode, LuBox, LuCheck, LuChevronLeft, LuChevronRight, LuLanguages, LuQrCode } from 'react-icons/lu'
+import { LuBarcode, LuBox, LuCheck, LuChevronDown, LuChevronLeft, LuChevronRight, LuLanguages, LuQrCode } from 'react-icons/lu'
 import useSlideUp from '../useSlideUp.js'
 import { LOESUNGEN, PROJECT_STATUS } from '../data.js'
+import { SYSTEM_DESIGNS } from '../systemDesigns.js'
 import CategoryTag from '../components/CategoryTag.jsx'
 import RichText from '../components/RichText.jsx'
 import TechStack from '../components/TechStack.jsx'
+import SystemDesign from '../components/SystemDesign.jsx'
 
 const CODE_TYPES = {
   barcode: { Icon: LuBarcode, label: 'Barcode', title: 'Klassische Barcodes (z. B. EAN, Code 128)' },
@@ -51,9 +53,11 @@ function NavCard({ project, dir }) {
 export default function ProjectDetail() {
   const { slug } = useParams()
   const [slide, setSlide] = useState(0)
+  const [systemOpen, setSystemOpen] = useState(false)
   const idx = LOESUNGEN.findIndex((p) => p.id === slug)
   if (idx === -1) return null
   const project = LOESUNGEN[idx]
+  const systemDesign = SYSTEM_DESIGNS[slug]
   const prev = idx > 0 ? LOESUNGEN[idx - 1] : null
   const next = idx < LOESUNGEN.length - 1 ? LOESUNGEN[idx + 1] : null
   const images = project.images ?? []
@@ -242,6 +246,37 @@ export default function ProjectDetail() {
             <h3 className="detail-section-title">Architektur &amp; Lösung</h3>
             <p className="detail-section-body"><RichText text={project.ansatz} /></p>
           </div>
+          {systemDesign && (
+            <div className="detail-section sys-accordion">
+              <h3 className="detail-section-title">
+                <button
+                  type="button"
+                  className={`sys-accordion-toggle${systemOpen ? ' is-open' : ''}`}
+                  aria-expanded={systemOpen}
+                  aria-controls="systemdesign-panel"
+                  onClick={() => setSystemOpen((open) => !open)}
+                >
+                  <span>Systemdesign</span>
+                  <LuChevronDown className="sys-accordion-chevron" aria-hidden="true" />
+                </button>
+              </h3>
+              <div className="detail-section-body sys-accordion-main">
+                {systemDesign.intro && (
+                  <p className="sysdesign-intro">{systemDesign.intro}</p>
+                )}
+                <div
+                  id="systemdesign-panel"
+                  className={`sys-accordion-panel${systemOpen ? ' is-open' : ''}`}
+                  aria-hidden={!systemOpen}
+                  inert={!systemOpen}
+                >
+                  <div className="sys-accordion-inner">
+                    <SystemDesign design={systemDesign} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
           <div className="detail-section">
             <h3 className="detail-section-title">Ergebnisse</h3>
             <p className="detail-section-body"><RichText text={project.ergebnis} /></p>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { render } from '@testing-library/react'
+import { render, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import ProjectDetail from './ProjectDetail.jsx'
 
@@ -28,5 +29,59 @@ describe('ProjectDetail', () => {
     const { container } = renderDetail('portfolio-website')
 
     expect(container.querySelector('.detail-demo')).toBeNull()
+  })
+
+  it('vista-corex zeigt Systemdesign als Akkordeon und wechselt zu Ablauf und UML', async () => {
+    const user = userEvent.setup()
+    const { container } = renderDetail('vista-corex')
+
+    const toggle = container.querySelector('.sys-accordion-toggle')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    await user.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+
+    expect(container.querySelectorAll('.sysmap-layer')).toHaveLength(6)
+    expect(container.querySelectorAll('.sysdesign-tab')).toHaveLength(3)
+    await user.click(container.querySelectorAll('.sysdesign-tab')[1])
+    await waitFor(() => expect(container.querySelectorAll('.sysflow-block')).toHaveLength(2))
+    await user.click(container.querySelectorAll('.sysdesign-tab')[2])
+    await waitFor(() => expect(container.querySelectorAll('.uml-canvas')).toHaveLength(2))
+  })
+
+  it.each([
+    ['plc-optiflow', 4, 2, 4],
+    ['goai-chatlab', 4, 2, 4],
+    ['Lager Kompass', 6, 3, 5],
+    ['crm-anwendung', 4, 2, 4],
+    ['klinik-raum-stuttgart', 4, 3, 4],
+  ])(
+    '%s zeigt Architektur, Ablauf und UML-Diagramme',
+    async (slug, layerCount, flowCount, lifelineCount) => {
+      const user = userEvent.setup()
+      const { container } = renderDetail(slug)
+
+      const toggle = container.querySelector('.sys-accordion-toggle')
+      expect(toggle).not.toBeNull()
+      await user.click(toggle)
+
+      expect(container.querySelectorAll('.sysmap-layer')).toHaveLength(layerCount)
+      expect(container.querySelectorAll('.sysdesign-tab')).toHaveLength(3)
+
+      await user.click(container.querySelectorAll('.sysdesign-tab')[1])
+      await waitFor(() =>
+        expect(container.querySelectorAll('.sysflow-block')).toHaveLength(flowCount)
+      )
+
+      await user.click(container.querySelectorAll('.sysdesign-tab')[2])
+      await waitFor(() => expect(container.querySelectorAll('.uml-canvas')).toHaveLength(2))
+      expect(container.querySelectorAll('.uml-package')).toHaveLength(layerCount)
+      expect(container.querySelectorAll('.uml-lifeline')).toHaveLength(lifelineCount)
+    }
+  )
+
+  it('Projekte ohne Systemdesign-Eintrag zeigen die Sektion nicht', () => {
+    const { container } = renderDetail('portfolio-website')
+
+    expect(container.querySelector('.sysdesign')).toBeNull()
   })
 })
