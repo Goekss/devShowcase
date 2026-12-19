@@ -8,12 +8,24 @@ import CategoryTag from '../components/CategoryTag.jsx'
 
 const ROLL_TEXT = 'Live Demo'
 
-/* Beyin (AI) ikonu: ayrı dosya gerekmez, burada tanımlı */
 const AiIcon = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" {...props}>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" {...props}>
+    <defs>
+      <linearGradient id="aiGeminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#4285f4" />
+        <stop offset="50%" stopColor="#9b72cb" />
+        <stop offset="100%" stopColor="#d96570" />
+      </linearGradient>
+    </defs>
     <path
-      fill="currentColor"
-      d="M16.4 21h-2.154l-2-5H5.754l-2 5H1.6L8 5h2zm4.6-9v9h-2v-9zM6.554 14h4.892L9 7.885zM19.529 2.32a.507.507 0 0 1 .942 0l.253.61a4.37 4.37 0 0 0 2.25 2.327l.717.32a.53.53 0 0 1 0 .962l-.758.338a4.36 4.36 0 0 0-2.22 2.25l-.246.566a.506.506 0 0 1-.934 0l-.247-.565a4.36 4.36 0 0 0-2.219-2.251l-.76-.338a.53.53 0 0 1 0-.963l.718-.32a4.37 4.37 0 0 0 2.251-2.325z"
+      className="ai-star ai-star--sm"
+      fill="url(#aiGeminiGrad)"
+      d="m320 192l-85.333-32L320 127.968l32-85.301l32.03 85.301L469.333 160l-85.303 32L352 277.333z"
+    />
+    <path
+      className="ai-star ai-star--lg"
+      fill="url(#aiGeminiGrad)"
+      d="M149.333 362.667L42.667 320l106.666-42.667L192 170.667l42.667 106.666L341.333 320l-106.666 42.667L192 469.333z"
     />
   </svg>
 )
@@ -68,7 +80,7 @@ export default function Portfolio() {
                     </span>
                     {p.aiIcon && (
                       <span className="ai-mark" title="KI-Projekt">
-                        <AiIcon className="ai-brain" width="24" height="24" aria-hidden="true" />
+                        <AiIcon className="ai-brain" aria-hidden="true" />
                       </span>
                     )}
                   </div>

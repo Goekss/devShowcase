@@ -2495,80 +2495,77 @@ background: rgb(148, 0, 231);
 .ai-mark {
   position: relative;
   display: inline-flex;
-  align-items: flex-end;
-  gap: 0px;
-  color: var(--bg);
-  transform: translateY(-2px);
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  transform: translateY(-1px);
+  transition: transform 0.3s ease;
 }
 
-/* yildizin arkasinda nefes alan isik halesi */
-.ai-mark::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(var(--ai-glow) / 0.9), rgb(var(--ai-glow) / 0) 70%);
-  filter: blur(1.5px);
-  pointer-events: none;
-  animation: aiStarGlow 3.6s ease-in-out infinite;
-}
-
-/* yildizdan yayilan halka */
-.ai-mark::after {
-  content: '';
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1px solid rgb(var(--ai-glow) / 0.7);
-  pointer-events: none;
-  animation: aiStarRing 3.6s ease-out infinite;
-}
-
-.ai-brain {
+.ai-mark svg {
   position: relative;
   z-index: 1;
   flex: none;
-  color: var(--text);
-  transform-origin: 85% 20%;
-  animation: brainPulse 3.6s ease-in-out infinite;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px rgba(155, 114, 203, 0.5));
+  animation: aiFloat 4.2s ease-in-out infinite;
+  transition: filter 0.35s ease;
 }
 
-/* nefes: hafif yukari s�z�lme + b�y�me + yildizda isik */
-@keyframes brainPulse {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-    filter: drop-shadow(0 0 0 rgb(var(--ai-glow) / 0));
-  }
-  45% {
-    transform: translateY(-2px) scale(1.07);
-    filter: drop-shadow(0 0 7px rgb(var(--ai-glow) / 0.9));
-  }
+/* weisser Lichtstreifen, der ueber die Sterne laeuft (Mask = Sterne) */
+.ai-mark::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 34%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0) 66%
+  );
+  background-size: 100% 300%;
+  background-repeat: no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23fff' d='m320%20192l-85.333-32L320%20127.968l32-85.301l32.03%2085.301L469.333%20160l-85.303%2032L352%20277.333zM149.333%20362.667L42.667%20320l106.666-42.667L192%20170.667l42.667%20106.666L341.333%20320l-106.666%2042.667L192%20469.333z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23fff' d='m320%20192l-85.333-32L320%20127.968l32-85.301l32.03%2085.301L469.333%20160l-85.303%2032L352%20277.333zM149.333%20362.667L42.667%20320l106.666-42.667L192%20170.667l42.667%20106.666L341.333%20320l-106.666%2042.667L192%20469.333z'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: aiShine 3.4s ease-in-out infinite;
 }
 
-@keyframes aiStarGlow {
-  0%, 100% { opacity: 0; transform: scale(0.4); }
-  45%      { opacity: 0.9; transform: scale(1.2); }
+.ai-star {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-@keyframes aiStarRing {
-  0%        { opacity: 0; transform: scale(0.2); }
-  25%       { opacity: 0.85; }
-  70%, 100% { opacity: 0; transform: scale(2.4); }
+.ai-star--sm { animation: aiTwinkle 2.4s ease-in-out infinite; }
+.ai-star--lg { animation: aiTwinkle 3.2s ease-in-out infinite; animation-delay: -0.8s; }
+
+@keyframes aiTwinkle {
+  0%, 100% { opacity: 0.8; transform: scale(0.9) rotate(-6deg); }
+  45%      { opacity: 1; transform: scale(1.14) rotate(4deg); }
 }
 
-.project:hover .ai-brain { animation-duration: 1.5s; }
+@keyframes aiFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1.5px); }
+}
+
+@keyframes aiShine {
+  0%        { background-position: 0 100%; }
+  45%, 100% { background-position: 0 0%; }
+}
+
+.project:hover .ai-mark { transform: translateY(-1px) scale(1.12); }
+.project:hover .ai-mark svg {
+  filter: drop-shadow(0 0 7px rgba(155, 114, 203, 0.8)) drop-shadow(0 0 12px rgba(66, 133, 244, 0.4));
+}
+.project:hover .ai-star--sm { animation-duration: 1s; }
+.project:hover .ai-star--lg { animation-duration: 1.2s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ai-brain,
-  .ai-mark::before,
+  .ai-mark svg,
   .ai-mark::after,
-  .ai-tag { animation: none; }
+  .ai-star { animation: none; }
 }
 
 /* hover'da resmin k���lmesi i�in: mevcut .project-img img kuralina da ekle */
