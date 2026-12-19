@@ -74,8 +74,8 @@ export default function Contact() {
                   <input type="email" name="email" required placeholder="Ihre E-Mail" />
                 </div>
                 <div className="form-field">
-                  <label>Mehr Details</label>
-                  <textarea name="details" rows={5} placeholder="Erzählen Sie mir von Ihrem Projekt…" />
+                  <label>Ihre Nachricht</label>
+                  <textarea name="details" rows={5} placeholder="Schreiben Sie Ihre Nachricht…" />
                 </div>
                 <button className="submit-btn" type="submit">
                   {sent && progress < 100 && <span className="btn-spinner" aria-hidden="true" />}
