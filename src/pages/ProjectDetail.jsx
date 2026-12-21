@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import Footer from '../components/Footer.jsx'
 import { ArrowIcon } from '../components/ArrowIcon.jsx'
-import { LuBarcode, LuBox, LuCheck, LuChevronDown, LuChevronLeft, LuChevronRight, LuLanguages, LuQrCode } from 'react-icons/lu'
+import { LuBarcode, LuBox, LuCheck, LuChevronDown, LuChevronLeft, LuChevronRight, LuLanguages, LuLayers, LuQrCode } from 'react-icons/lu'
 import useSlideUp from '../useSlideUp.js'
 import { LOESUNGEN, PROJECT_STATUS } from '../data.js'
 import { SYSTEM_DESIGNS } from '../systemDesigns.js'
@@ -256,7 +256,11 @@ export default function ProjectDetail() {
                   aria-controls="systemdesign-panel"
                   onClick={() => setSystemOpen((open) => !open)}
                 >
-                  <span>Systemdesign</span>
+                  <span className="sys-accordion-title">
+                    <LuLayers className="sys-accordion-icon" aria-hidden="true" />
+                    <span>Systemüberblick</span>
+                  </span>
+                  <span className="sys-accordion-line" aria-hidden="true" />
                   <LuChevronDown className="sys-accordion-chevron" aria-hidden="true" />
                 </button>
               </h3>

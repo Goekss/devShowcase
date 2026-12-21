@@ -11,9 +11,7 @@ function SkillsTicker() {
       <div className="skills-track">
         {items.map((s, i) => (
           <span className="skills-item" key={i}>
-           <img src={s.src} loading="lazy" decoding="async" alt={s.name ?? ''} />
-            
- 
+            <img src={s.src} loading="lazy" decoding="async" alt={s.name ?? ''} />
           </span>
         ))}
       </div>

@@ -213,7 +213,7 @@ export default function SystemDesign({ design }) {
 
   return (
     <div className="sysdesign">
-      <div className="sysdesign-switch" role="tablist" aria-label="Systemdesign-Ansicht">
+      <div className="sysdesign-switch" role="tablist" aria-label="Systemüberblick-Ansicht">
         {views.map((item) => (
           <button
             key={item.id}

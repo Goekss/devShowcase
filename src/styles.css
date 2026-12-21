@@ -1579,16 +1579,15 @@ background: rgb(148, 0, 231);
   to { transform: translateX(-50%); }
 }
 .skills-item img {
- display: flex;
-  width: 40px;
-  height: 40px;
+  display: flex;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
   flex-shrink: 0;
   background: transparent;
   filter: none;
   opacity: 2;
-   margin-right: 1rem;
-  
+  margin-right: 1rem;
 }
 .skills-sep { color: rgba(255, 255, 255, 0.5); }
 @media (max-width: 699px) { .skills-item { font-size: 40px; } }
@@ -3877,6 +3876,26 @@ html.image-view-transition::view-transition-new(root) {
   color: var(--text);
   text-align: left;
   cursor: pointer;
+}
+.sys-accordion-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.sys-accordion-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.sys-accordion-toggle:hover .sys-accordion-icon { color: var(--text); }
+.sys-accordion-line {
+  flex: 1;
+  height: 1px;
+  min-width: 18px;
+  background: var(--text);
 }
 .sys-accordion-chevron {
   width: 16px;

@@ -31,7 +31,7 @@ describe('ProjectDetail', () => {
     expect(container.querySelector('.detail-demo')).toBeNull()
   })
 
-  it('vista-corex zeigt Systemdesign als Akkordeon und wechselt zu Ablauf und UML', async () => {
+  it('vista-corex zeigt Systemüberblick als Akkordeon und wechselt zu Ablauf und UML', async () => {
     const user = userEvent.setup()
     const { container } = renderDetail('vista-corex')
 
@@ -79,7 +79,7 @@ describe('ProjectDetail', () => {
     }
   )
 
-  it('Projekte ohne Systemdesign-Eintrag zeigen die Sektion nicht', () => {
+  it('Projekte ohne Systemüberblick-Eintrag zeigen die Sektion nicht', () => {
     const { container } = renderDetail('portfolio-website')
 
     expect(container.querySelector('.sysdesign')).toBeNull()
